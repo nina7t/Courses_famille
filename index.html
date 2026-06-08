@@ -1833,15 +1833,12 @@
             };
 
             try {
-                console.log('📝 Tentative d\'ajout:', item);
-                const docRef = await addDoc(collection(db, 'grocery-items'), item);
+                await addDoc(collection(db, 'grocery-items'), item);
                 input.value = '';
                 showToast('✅ "' + itemName + '" ajouté !');
             } catch (error) {
-                console.error('❌ Erreur détaillée:', error);
-                console.error('Code erreur:', error.code);
-                console.error('Message:', error.message);
-                alert('Erreur lors de l\'ajout: ' + error.message);
+                console.error('❌ Erreur ajout:', error.message);
+                showToast('❌ Erreur : ' + error.message);
             }
         };
 
@@ -2304,8 +2301,9 @@
         };
 
         function renderItems() {
-            const coldZone = items.filter(i => i.zone === 'froid');
-            const dryZone = items.filter(i => i.zone === 'placard');
+            const sort = arr => [...arr.filter(i => !i.purchased), ...arr.filter(i => i.purchased)];
+            const coldZone = sort(items.filter(i => i.zone === 'froid'));
+            const dryZone = sort(items.filter(i => i.zone === 'placard'));
 
             document.getElementById('freshCount').textContent = coldZone.length + ' article(s)';
             document.getElementById('secCount').textContent = dryZone.length + ' article(s)';
@@ -2320,6 +2318,13 @@
             dryContainer.innerHTML = dryZone.length === 0
                 ? '<p class="empty-state">Aucun article</p>'
                 : dryZone.map(item => createItemHTML(item, 'dry')).join('');
+
+            // Afficher/cacher le bouton "Vider achetés"
+            const clearBtn = document.getElementById('clearPurchasedBtn');
+            if (clearBtn) {
+                const hasPurchased = items.some(i => i.purchased);
+                clearBtn.style.display = hasPurchased ? '' : 'none';
+            }
         }
 
         function createItemHTML(item, type) {
