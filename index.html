@@ -18,9 +18,25 @@
 
         body {
             font-family: 'Benz Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
-            background: #c8cede;
+            background: linear-gradient(145deg, #dff0d8 0%, #e8f5e1 40%, #f0f7eb 80%, #e4eed8 100%);
+            background-attachment: fixed;
             min-height: 100vh;
             padding: 1rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 20%, rgba(120,200,100,0.12) 0%, transparent 55%),
+                        radial-gradient(ellipse at 80% 80%, rgba(60,140,80,0.10) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
         }
 
         p {
@@ -30,8 +46,11 @@
         .container {
             max-width: 1400px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
+    
         .welcome-screen {
             min-height: 100vh;
             display: flex;
@@ -40,9 +59,9 @@
         }
 
         .welcome-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            background: rgba(255,255,255,0.97);
+            border-radius: 24px;
+            box-shadow: 0 32px 64px -12px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.15);
             padding: 3rem;
             max-width: 500px;
             width: 100%;
@@ -82,7 +101,7 @@
         .btn {
             width: 100%;
             padding: 1rem;
-            background: #2a432a;
+            background: linear-gradient(135deg, #2a432a 0%, #1e6e1e 100%);
             color: white;
             border: none;
             border-radius: 12px;
@@ -90,19 +109,21 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
+            box-shadow: 0 4px 16px rgba(42,67,42,0.4);
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            background-color: #1a1f1a;
+            box-shadow: 0 10px 25px rgba(42,67,42,0.5);
+            background: linear-gradient(135deg, #1a2e1a 0%, #145814 100%);
         }
 
         .header {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(37,88,37,0.10), 0 1px 4px rgba(0,0,0,0.06);
             padding: 2rem;
             margin-bottom: 2rem;
             position: sticky;
@@ -123,10 +144,15 @@
             font-size: 2.5rem;
             font-weight: 900;
             color: #111827;
+            letter-spacing: -0.02em;
         }
 
         .title-accent {
-            color: #255825;
+            color: #1e7a1e;
+            background: linear-gradient(135deg, #255825, #3a9e3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .user-greeting {
@@ -148,10 +174,11 @@
         .tabs {
             display: flex;
             gap: 0.5rem;
-            background: #e2e8f0;
+            background: #dde7dd;
             padding: 0.5rem;
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 1.5rem;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
         }
 
         .tab {
@@ -172,8 +199,9 @@
 
         .tab.active {
             background: white;
-            color: #255825;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            color: #1e6e1e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);
+            font-weight: 700;
         }
 
         /* FIX: Formulaire d'ajout avec width 100% */
@@ -208,21 +236,21 @@
 
         .btn-primary {
             padding: 1rem 2rem;
-            background: #255825;
+            background: linear-gradient(135deg, #255825 0%, #1e7a1e 100%);
             color: white;
             border: none;
             border-radius: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
-            box-shadow: 0 4px 14px 0 rgba(37, 88, 37, 0.3);
+            box-shadow: 0 4px 16px rgba(37, 88, 37, 0.45);
             white-space: nowrap;
-            /* Empêche le texte de se couper */
         }
 
         .btn-primary:hover {
-            background: #1a3e1a;
+            background: linear-gradient(135deg, #1a3e1a 0%, #145814 100%);
             transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(37, 88, 37, 0.55);
         }
 
         .add-recipe-form {
@@ -243,9 +271,9 @@
         }
 
         .zone-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            background: rgba(255,255,255,0.98);
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(37,88,37,0.10), 0 1px 4px rgba(0,0,0,0.06);
             padding: 1.5rem;
         }
 
@@ -331,8 +359,47 @@
         }
 
         .item-purchased {
-            background: #d1fae5;
-            opacity: 0.6;
+            background: #f0fdf4;
+            opacity: 0.55;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(4rem);
+            background: #1f2937;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 1000;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            white-space: nowrap;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Bouton vider achetés */
+        .btn-clear-purchased {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 2px solid #ef4444;
+            color: #ef4444;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-clear-purchased:hover {
+            background: #fee2e2;
         }
 
         /* Styles pour les suggestions intelligentes */
@@ -528,8 +595,9 @@
         }
 
         .zone-filter-btn.active {
-            background: #255825;
+            background: linear-gradient(135deg, #255825, #1e7a1e);
             color: white;
+            box-shadow: 0 2px 8px rgba(37,88,37,0.4);
         }
 
         .expiry-warning {
@@ -862,9 +930,9 @@
         }
 
         .recipes-section {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            background: rgba(255,255,255,0.97);
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.22), 0 0 0 1px rgba(255,255,255,0.2) inset;
             padding: 1.5rem;
         }
 
@@ -927,17 +995,19 @@
         .btn-add-ingredients {
             width: 100%;
             padding: 0.75rem;
-            background: #255825;
+            background: linear-gradient(135deg, #255825, #1e7a1e);
             color: white;
             border: none;
             border-radius: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(37,88,37,0.35);
         }
 
         .btn-add-ingredients:hover {
-            background: #1a3e1a;
+            background: linear-gradient(135deg, #1a3e1a, #145814);
+            box-shadow: 0 6px 16px rgba(37,88,37,0.5);
         }
 
         .hidden {
@@ -1272,6 +1342,55 @@
             }
         }
 
+        /* Suggestions toggle button */
+        .suggestions-toggle-btn {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.6rem 1rem;
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-radius: 10px;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggestions-toggle-btn:hover {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        .suggestions-toggle-btn .badge-count {
+            background: #f59e0b;
+            color: white;
+            border-radius: 999px;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .suggestions-toggle-btn.has-suggestions {
+            display: flex;
+        }
+
+        .suggestions-panel {
+            margin-top: 0.75rem;
+            padding: 1rem;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            animation: slideDown 0.2s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
         /* Très petits écrans */
         @media (max-width: 360px) {
             body {
@@ -1363,21 +1482,22 @@
         <div class="header">
             <div class="header-top">
                 <div>
-                    <h1 class="app-title">Les Courses <span class="title-accent">de Janvier</span></h1>
+                    <h1 class="app-title">Les Courses <span class="title-accent" id="monthTitle"></span></h1>
                     <p class="user-greeting">Bonjour, <span class="user-name" id="userName">@User</span> 👋</p>
                     <p class="sync-status" id="syncStatus">🔄 Connexion à Firebase...</p>
                 </div>
 
                 <div class="tabs">
-                    <button class="tab active" onclick="switchTab('liste')">🛒 Liste</button>
-                    <button class="tab" onclick="switchTab('recettes')">👨‍🍳 Recettes</button>
-                    <button class="tab" onclick="switchTab('inventaire')">🏠 Inventaire</button>
+                    <button class="tab active" onclick="switchTab('liste')" id="tabListe">🛒 Liste</button>
+                    <button class="tab" onclick="switchTab('recettes')" id="tabRecettes">👨‍🍳 Recettes</button>
+                    <button class="tab" onclick="switchTab('inventaire')" id="tabInventaire">🏠 Inventaire</button>
                 </div>
             </div>
 
             <!-- Add Item Form -->
             <div id="addItemForm" class="add-item-form">
-                <div class="category-selector" id="categorySelector">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.25rem;">
+                    <div class="category-selector" id="categorySelector" style="margin-bottom:0;">
                     <button type="button" class="category-btn active" data-category="autre"
                         onclick="selectCategory('autre')">📦</button>
                     <button type="button" class="category-btn" data-category="fruits-legumes"
@@ -1396,6 +1516,8 @@
                         onclick="selectCategory('surgeles')">🧊</button>
                     <button type="button" class="category-btn" data-category="hygiene-maison"
                         onclick="selectCategory('hygiene-maison')">🧹</button>
+                    </div>
+                    <button class="btn-clear-purchased" id="clearPurchasedBtn" onclick="clearPurchased()" style="display:none;">🗑️ Vider achetés</button>
                 </div>
                 <input type="text" id="newItem" class="input-main" placeholder="Ajouter...">
                 <button class="btn-primary" onclick="addItem()">+ Ajouter</button>
@@ -1450,12 +1572,11 @@
             </div>
 
             <!-- Suggestions Stock -->
-            <div id="stockSuggestions" class="hidden"
-                style="margin-top: 1rem; padding: 1rem; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;">
-                <p
-                    style="font-weight: 700; color: #92400e; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    💡 Suggestions de rachat (stock bas)
-                </p>
+            <button id="suggestionsToggleBtn" class="suggestions-toggle-btn" onclick="toggleSuggestionsPanel()">
+                💡 Suggestions de rachat <span class="badge-count" id="suggestionsCount">0</span>
+                <span id="suggestionsArrow" style="margin-left:auto;">▼</span>
+            </button>
+            <div id="stockSuggestions" class="suggestions-panel hidden">
                 <div id="suggestionsList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
             </div>
         </div>
@@ -1655,6 +1776,26 @@
         document.getElementById('mainApp').classList.remove('hidden');
         document.getElementById('userName').textContent = '@' + userName;
 
+        // Mois courant en français
+        const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+        document.getElementById('monthTitle').textContent = 'de ' + months[new Date().getMonth()];
+
+        // Toast notification
+        function showToast(msg) {
+            let t = document.getElementById('appToast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'appToast';
+                t.className = 'toast';
+                document.body.appendChild(t);
+            }
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timeout);
+            t._timeout = setTimeout(() => t.classList.remove('show'), 2500);
+        }
+        window.showToast = showToast;
+
         function determineZone(itemName) {
             const lowerName = itemName.toLowerCase();
             if (coldItems.some(cold => lowerName.includes(cold))) return 'froid';
@@ -1666,11 +1807,6 @@
             const input = document.getElementById('newItem');
             const itemName = input.value.trim();
 
-            if (!userName) {
-                alert('Veuillez entrer votre prénom d\'abord!');
-                return;
-            }
-
             if (!itemName) {
                 input.style.borderColor = '#ef4444';
                 input.focus();
@@ -1678,12 +1814,10 @@
                 return;
             }
 
-            // Vérifier l'inventaire
+            // Vérifier l'inventaire - juste un hint visuel, pas de confirmation bloquante
             const inventoryItem = inventory.find(i => i.name.toLowerCase() === itemName.toLowerCase());
             if (inventoryItem && inventoryItem.quantity > inventoryItem.threshold) {
-                if (!confirm(`Vous avez déjà ${inventoryItem.quantity} "${itemName}" en stock (seuil: ${inventoryItem.threshold}). Ajouter quand même ?`)) {
-                    return;
-                }
+                showToast(`📦 Déjà en stock : ${inventoryItem.quantity} ${inventoryItem.unit || ''} de "${itemName}"`);
             }
 
             const item = {
@@ -1699,16 +1833,14 @@
             };
 
             try {
-                await addDoc(collection(db, 'grocery-items'), item);
+                console.log('📝 Tentative d\'ajout:', item);
+                const docRef = await addDoc(collection(db, 'grocery-items'), item);
                 input.value = '';
-                // Feedback visuel
-                input.placeholder = '✓!';
-                setTimeout(() => {
-                    input.placeholder = "Ajouter...";
-                }, 1500);
-                console.log('✅ Article ajouté');
+                showToast('✅ "' + itemName + '" ajouté !');
             } catch (error) {
-                console.error('❌ Erreur:', error);
+                console.error('❌ Erreur détaillée:', error);
+                console.error('Code erreur:', error.code);
+                console.error('Message:', error.message);
                 alert('Erreur lors de l\'ajout: ' + error.message);
             }
         };
@@ -1719,12 +1851,6 @@
 
             const name = nameInput.value.trim();
             const ingredients = ingredientsInput.value.trim();
-
-            // Validation avec feedback utilisateur
-            if (!userName) {
-                alert('Veuillez entrer votre prénom d\'abord!');
-                return;
-            }
 
             if (!name) {
                 nameInput.style.borderColor = '#ef4444';
@@ -1749,7 +1875,9 @@
             };
 
             try {
-                await addDoc(collection(db, 'grocery-recipes'), recipe);
+                console.log('📝 Tentative d\'ajout recette:', recipe);
+                const docRef = await addDoc(collection(db, 'grocery-recipes'), recipe);
+                console.log('✅ Recette ajoutée avec ID:', docRef.id);
                 nameInput.value = '';
                 ingredientsInput.value = '';
                 // Feedback visuel de succès
@@ -1762,7 +1890,9 @@
                 }, 1500);
                 console.log('✅ Recette ajoutée');
             } catch (error) {
-                console.error('❌ Erreur:', error);
+                console.error('❌ Erreur détaillée recette:', error);
+                console.error('Code erreur:', error.code);
+                console.error('Message:', error.message);
                 alert('Erreur lors de l\'ajout: ' + error.message);
             }
         };
@@ -1804,8 +1934,7 @@
                 await updateDoc(doc(db, 'inventory-items', existingItem.id), {
                     quantity: newQty
                 });
-                console.log('✅ Quantité mise à jour:', newQty);
-                alert(`📦 "${item.name}" ajouté au stock (${newQty})`);
+                showToast(`📦 "${item.name}" → stock mis à jour (${newQty})`);
             } else {
                 // Créer un nouvel article dans l'inventaire
                 await addDoc(collection(db, 'inventory-items'), {
@@ -1817,15 +1946,24 @@
                     category: item.category || detectCategory(item.name),
                     timestamp: new Date()
                 });
-                console.log('✅ Nouvel article créé dans le stock');
-                alert(`📦 "${item.name}" ajouté au stock (1)`);
+                showToast(`📦 "${item.name}" ajouté au stock`);
             }
         }
+
+        window.clearPurchased = async function () {
+            const purchased = items.filter(i => i.purchased);
+            if (purchased.length === 0) { showToast('Aucun article acheté à effacer'); return; }
+            try {
+                await Promise.all(purchased.map(i => deleteDoc(doc(db, 'grocery-items', i.id))));
+                showToast(`�️ ${purchased.length} article(s) acheté(s) effacé(s)`);
+            } catch (error) {
+                console.error('❌ Erreur clearPurchased:', error);
+            }
+        };
 
         window.deleteItem = async function (id) {
             try {
                 await deleteDoc(doc(db, 'grocery-items', id));
-                console.log('✅ Article supprimé');
             } catch (error) {
                 console.error('❌ Erreur:', error);
             }
@@ -1851,11 +1989,6 @@
             const quantity = parseInt(quantityInput.value) || threshold;
             const unit = unitSelect.value;
 
-            if (!userName) {
-                alert('Veuillez entrer votre prénom d\'abord!');
-                return;
-            }
-
             if (!itemName) {
                 input.style.borderColor = '#ef4444';
                 input.focus();
@@ -1873,7 +2006,9 @@
             };
 
             try {
-                await addDoc(collection(db, 'inventory-items'), item);
+                console.log('📝 Tentative d\'ajout inventaire:', item);
+                const docRef = await addDoc(collection(db, 'inventory-items'), item);
+                console.log('✅ Document inventaire ajouté avec ID:', docRef.id);
                 input.value = '';
                 // Reset values
                 quantityInput.value = '1';
@@ -1887,7 +2022,9 @@
                 }, 1500);
                 console.log('✅ Article d\'inventaire ajouté');
             } catch (error) {
-                console.error('❌ Erreur:', error);
+                console.error('❌ Erreur détaillée inventaire:', error);
+                console.error('Code erreur:', error.code);
+                console.error('Message:', error.message);
                 alert('Erreur lors de l\'ajout: ' + error.message);
             }
         };
@@ -2085,8 +2222,10 @@
         }
 
         function updateSuggestions() {
+            const toggleBtn = document.getElementById('suggestionsToggleBtn');
             const suggestionsContainer = document.getElementById('stockSuggestions');
             const suggestionsList = document.getElementById('suggestionsList');
+            const countBadge = document.getElementById('suggestionsCount');
 
             // Only show suggestions that aren't already in the shopping list
             const lowStockItems = inventory.filter(inv =>
@@ -2095,16 +2234,27 @@
             );
 
             if (lowStockItems.length > 0 && activeTab === 'liste') {
-                suggestionsContainer.classList.remove('hidden');
+                countBadge.textContent = lowStockItems.length;
+                toggleBtn.classList.add('has-suggestions');
                 suggestionsList.innerHTML = lowStockItems.map(item => `
-<button class="ingredient-tag" onclick="addItemFromSuggestion('${item.name}')" style="cursor: pointer; background: #fff;">
+                    <button class="ingredient-tag" onclick="addItemFromSuggestion('${item.name}')" style="cursor: pointer; background: #fff;">
                         + ${item.name} (${item.quantity})
                     </button>
                 `).join('');
             } else {
+                toggleBtn.classList.remove('has-suggestions');
                 suggestionsContainer.classList.add('hidden');
+                document.getElementById('suggestionsArrow').textContent = '▼';
             }
         }
+
+        window.toggleSuggestionsPanel = function () {
+            const panel = document.getElementById('stockSuggestions');
+            const arrow = document.getElementById('suggestionsArrow');
+            const isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '▲' : '▼';
+        };
 
         window.addItemFromSuggestion = async function (itemName) {
             const item = {
