@@ -2,1650 +2,950 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste de courses - bourogne</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ECECE8">
+    <title>Courses — Bourogne</title>
     <style>
+        /* Direction : signalétique de rayon — voir DESIGN.md */
+
         @font-face {
             font-family: 'Benz Grotesk';
             src: url('Benz Grotesk.ttf') format('truetype');
+            font-weight: 800;
+            font-display: swap;
         }
 
-        * {
+        :root {
+            --bg: #ECECE8;
+            --paper: #F6F6F3;
+            --hover: #E0E0DA;
+            --ink: #161616;
+            --ink-2: #55554F;
+            --line: #161616;
+            --line-soft: #C4C4BD;
+            --frais: #1F4FA8;
+            --sec: #E3AE1E;
+            --alerte: #C8321E;
+            --ok: #2F7D3A;
+            --on-dark: #F6F6F3;
+
+            --cat-fruits-legumes: #2F7D3A;
+            --cat-viandes-poissons: #8E2C3A;
+            --cat-produits-laitiers: #9CB9DA;
+            --cat-boulangerie: #A8692F;
+            --cat-boissons: #2A8C9E;
+            --cat-epicerie: #D9822B;
+            --cat-surgeles: #86CFE0;
+            --cat-hygiene-maison: #6A4F9C;
+            --cat-autre: #8A8A84;
+
+            --display: 'Benz Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --pad: 1rem;
+            --tap: 2.75rem;
+        }
+
+        @media (min-width: 900px) {
+            :root { --pad: 1.5rem; }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
+
+        html { -webkit-text-size-adjust: 100%; }
 
         body {
-            font-family: 'Benz Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
-            background: linear-gradient(145deg, #dff0d8 0%, #e8f5e1 40%, #f0f7eb 80%, #e4eed8 100%);
-            background-attachment: fixed;
+            font-family: var(--text);
+            font-size: 1rem;
+            line-height: 1.4;
+            color: var(--ink);
+            background: var(--bg);
             min-height: 100vh;
-            padding: 1rem;
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(ellipse at 20% 20%, rgba(120,200,100,0.12) 0%, transparent 55%),
-                        radial-gradient(ellipse at 80% 80%, rgba(60,140,80,0.10) 0%, transparent 55%);
-            pointer-events: none;
-            z-index: 0;
+        button, input, select {
+            font: inherit;
+            color: inherit;
         }
 
-        .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        p {
-            font-family: 'Andale Mono', monospace;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-    
-        .welcome-screen {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .welcome-card {
-            background: rgba(255,255,255,0.97);
-            border-radius: 24px;
-            box-shadow: 0 32px 64px -12px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.15);
-            padding: 3rem;
-            max-width: 500px;
-            width: 100%;
-        }
-
-        .welcome-title {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #2a432a;
-            margin-bottom: 0.5rem;
-            text-align: center;
-        }
-
-        .welcome-subtitle {
-            color: #6b7280;
-            font-size: 1.125rem;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .input {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            font-size: 1.125rem;
-            transition: all 0.2s;
-            margin-bottom: 1rem;
-        }
-
-        .input:focus {
-            outline: none;
-            border-color: #255825;
-            box-shadow: 0 0 0 4px rgba(37, 88, 37, 0.1);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #2a432a 0%, #1e6e1e 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.125rem;
-            font-weight: 700;
+        button {
+            background: none;
+            border: 0;
+            border-radius: 0;
             cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 16px rgba(42,67,42,0.4);
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(42,67,42,0.5);
-            background: linear-gradient(135deg, #1a2e1a 0%, #145814 100%);
+        :focus-visible {
+            outline: 3px solid var(--frais);
+            outline-offset: 2px;
         }
 
-        .header {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(16px) saturate(160%);
-            -webkit-backdrop-filter: blur(16px) saturate(160%);
-            border-radius: 24px;
-            box-shadow: 0 4px 16px rgba(37,88,37,0.10), 0 1px 4px rgba(0,0,0,0.06);
-            padding: 2rem;
-            margin-bottom: 2rem;
+        /* Cases de grille : contour à l'intérieur, clair sur fond foncé */
+        .tab:focus-visible, .cat:focus-visible, .tool:focus-visible, .filter:focus-visible,
+        .zone-btn:focus-visible, .btn-add:focus-visible {
+            outline-offset: -4px;
+        }
+
+        .tab.active:focus-visible, .cat.active:focus-visible, .filter.active:focus-visible,
+        .zone-btn.active-fresh:focus-visible, .btn-add:focus-visible {
+            outline-color: var(--on-dark);
+        }
+
+        .hidden { display: none !important; }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        .app {
+            max-width: 75rem;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 75rem) {
+            .app { border-inline: 1px solid var(--line); }
+        }
+
+        /* ---------- En-tête ---------- */
+
+        .masthead {
             position: sticky;
-            top: 1rem;
+            top: 0;
             z-index: 10;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            padding-top: env(safe-area-inset-top);
         }
 
-        .header-top {
+        .masthead-top {
             display: flex;
+            align-items: baseline;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
             gap: 1rem;
+            padding: 0.875rem var(--pad) 0.75rem;
         }
 
-        .app-title {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #111827;
+        .brand {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0 0.75rem;
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(1.875rem, 7vw, 3rem);
+            line-height: 0.95;
             letter-spacing: -0.02em;
         }
 
-        .title-accent {
-            color: #1e7a1e;
-            background: linear-gradient(135deg, #255825, #3a9e3a);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .brand-month {
+            font-family: var(--text);
+            font-weight: 400;
+            font-size: 0.9375rem;
+            letter-spacing: 0;
+            color: var(--ink-2);
         }
 
-        .user-greeting {
-            color: #6b7280;
-            font-weight: 500;
+        .sync {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            color: var(--ink-2);
+            white-space: nowrap;
         }
 
-        .user-name {
-            color: #255825;
-            font-weight: 600;
+        .sync::before {
+            content: '';
+            flex: none;
+            width: 0.625rem;
+            height: 0.625rem;
+            background: var(--line-soft);
         }
 
-        .sync-status {
-            font-size: 0.75rem;
-            color: #10b981;
-            margin-top: 0.25rem;
-        }
+        .sync[data-state="ok"]::before { background: var(--ok); }
+        .sync[data-state="error"]::before { background: var(--alerte); }
 
         .tabs {
-            display: flex;
-            gap: 0.5rem;
-            background: #dde7dd;
-            padding: 0.5rem;
-            border-radius: 14px;
-            margin-bottom: 1.5rem;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
         }
 
         .tab {
-            flex: 1;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            background: transparent;
-            color: #4b5563;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
+            min-height: 3rem;
+            padding: 0.625rem var(--pad);
+            text-align: left;
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 1.125rem;
+            border-left: 1px solid var(--line);
         }
 
-        .tab:hover {
-            color: #1f2937;
-        }
+        .tab:first-child { border-left: 0; }
+        .tab:hover { background: var(--hover); }
 
         .tab.active {
-            background: white;
-            color: #1e6e1e;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);
-            font-weight: 700;
+            background: var(--ink);
+            color: var(--on-dark);
         }
 
-        /* FIX: Formulaire d'ajout avec width 100% */
-        .add-item-form {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
+        /* ---------- Saisie ---------- */
+
+        .composer { border-bottom: 1px solid var(--line); }
+
+        .field {
+            display: block;
             width: 100%;
-        }
-
-        .add-item-form>* {
             min-width: 0;
-            /* Empêche les débordements */
+            min-height: 3.25rem;
+            padding: 0.75rem var(--pad);
+            background: var(--paper);
+            border: 0;
+            border-radius: 0;
+            font-size: 1.0625rem;
+            appearance: none;
+            -webkit-appearance: none;
         }
 
-        .input-main {
-            flex: 1;
-            min-width: 0;
-            padding: 1rem 1.25rem;
-            background: #f1f5f9;
-            border: 2px solid transparent;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 500;
+        .field::placeholder { color: var(--ink-2); }
+
+        .field:focus-visible {
+            outline: 3px solid var(--frais);
+            outline-offset: -3px;
         }
 
-        .input-main:focus {
-            outline: none;
-            border-color: #255825;
-            background: white;
+        select.field {
+            padding-right: 2.5rem;
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+                linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+            background-position: right 1.25rem center, right 0.9rem center;
+            background-size: 0.375rem 0.375rem;
+            background-repeat: no-repeat;
         }
 
-        .btn-primary {
-            padding: 1rem 2rem;
-            background: linear-gradient(135deg, #255825 0%, #1e7a1e 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 16px rgba(37, 88, 37, 0.45);
-            white-space: nowrap;
-        }
-
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #1a3e1a 0%, #145814 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(37, 88, 37, 0.55);
-        }
-
-        .add-recipe-form {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 1rem;
-        }
-
-        .recipe-input-group {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .zones-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .zone-card {
-            background: rgba(255,255,255,0.98);
-            border-radius: 24px;
-            box-shadow: 0 4px 16px rgba(37,88,37,0.10), 0 1px 4px rgba(0,0,0,0.06);
-            padding: 1.5rem;
-        }
-
-        .zone-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid;
-            margin-bottom: 1rem;
-        }
-
-        .zone-fresh .zone-header {
-            border-color: #d1fae5;
-        }
-
-        .zone-fresh-icon {
-            background: #d1fae5;
-        }
-
-        .zone-sec .zone-header {
-            border-color: #fef3c7;
-        }
-
-        .zone-sec-icon {
-            background: #fef3c7;
-        }
-
-        .zone-icon {
-            padding: 0.75rem;
-            border-radius: 12px;
-            font-size: 1.5rem;
-        }
-
-        .cold-icon {
-            background: #dbeafe;
-        }
-
-        .dry-icon {
-            background: #fef3c7;
-        }
-
-        .zone-title {
-            font-size: 1.25rem;
+        .btn-add {
+            flex: none;
+            min-width: 6.5rem;
+            min-height: 3.25rem;
+            padding: 0 1.25rem;
+            background: var(--ink);
+            color: var(--on-dark);
+            font-family: var(--display);
             font-weight: 800;
-            color: #1f2937;
+            font-size: 1.0625rem;
+            text-align: left;
         }
 
-        .zone-count {
-            font-size: 0.875rem;
-            color: #6b7280;
-        }
+        .btn-add:hover { background: #3A3A36; }
 
-        .items-list {
+        .field-row { display: flex; }
+
+        /* Champs avec libellé visible */
+        .f {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            background: var(--paper);
         }
 
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 1rem;
-            border-radius: 12px;
-            transition: all 0.2s;
+        .f-label {
+            padding: 0.5rem var(--pad) 0;
+            font-size: 0.75rem;
+            color: var(--ink-2);
         }
 
-        .item-fresh {
-            background: #d1fae5;
+        .f .field {
+            min-height: 2.625rem;
+            padding-top: 0.25rem;
+            padding-bottom: 0.625rem;
         }
 
-        .item-fresh:hover {
-            background: #a7f3d0;
+        /* Grilles à filets : le fond du conteneur dessine les filets */
+        .ruled {
+            display: grid;
+            gap: 1px;
+            background: var(--line);
         }
 
-        .item-sec {
-            background: #fef3c7;
+        .recipe-form { grid-template-columns: 1fr; }
+
+        .stock-form {
+            grid-template-columns: repeat(3, 1fr);
         }
 
-        .item-sec:hover {
-            background: #fde68a;
-        }
+        .stock-form .seg,
+        .stock-form .f--name,
+        .stock-form .btn-add { grid-column: 1 / -1; }
 
-        .item-purchased {
-            background: #f0fdf4;
-            opacity: 0.55;
-        }
+        @media (min-width: 900px) {
+            .recipe-form { grid-template-columns: 1fr 2fr auto; }
 
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translateX(-50%) translateY(4rem);
-            background: #1f2937;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            z-index: 1000;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            opacity: 0;
-            white-space: nowrap;
-        }
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        /* Bouton vider achetés */
-        .btn-clear-purchased {
-            padding: 0.5rem 1rem;
-            background: transparent;
-            border: 2px solid #ef4444;
-            color: #ef4444;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-        .btn-clear-purchased:hover {
-            background: #fee2e2;
-        }
-
-        /* Styles pour les suggestions intelligentes */
-        .suggestion-alert {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            animation: pulse 2s infinite;
-        }
-
-        .suggestion-urgent {
-            background: #fee2e2;
-            border: 2px solid #ef4444;
-        }
-
-        .suggestion-warning {
-            background: #fff7ed;
-            border: 2px solid #f97316;
-        }
-
-        .suggestion-info {
-            background: #eff6ff;
-            border: 2px solid #3b82f6;
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1;
+            .stock-form {
+                grid-template-columns: auto 1fr 6.5rem 6.5rem 10rem auto;
             }
 
-            50% {
-                opacity: 0.8;
-            }
+            .stock-form .seg,
+            .stock-form .f--name,
+            .stock-form .btn-add { grid-column: auto; }
         }
 
-        .suggestion-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-        }
-
-        .suggestion-urgent .suggestion-header {
-            color: #dc2626;
-        }
-
-        .suggestion-warning .suggestion-header {
-            color: #ea580c;
-        }
-
-        .suggestion-info .suggestion-header {
-            color: #2563eb;
-        }
-
-        .suggestion-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .suggestion-btn {
-            padding: 0.5rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .suggestion-urgent .suggestion-btn {
-            background: white;
-            color: #dc2626;
-            border: 1px solid #fca5a5;
-        }
-
-        .suggestion-warning .suggestion-btn {
-            background: white;
-            color: #ea580c;
-            border: 1px solid #fdba74;
-        }
-
-        .suggestion-info .suggestion-btn {
-            background: white;
-            color: #2563eb;
-            border: 1px solid #93c5fd;
-        }
-
-        .suggestion-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .suggestion-btn .priority-badge {
-            font-size: 0.625rem;
-            padding: 0.125rem 0.375rem;
-            border-radius: 999px;
-            text-transform: uppercase;
-        }
-
-        .suggestion-urgent .priority-badge {
-            background: #dc2626;
-            color: white;
-        }
-
-        .suggestion-warning .priority-badge {
-            background: #f97316;
-            color: white;
-        }
-
-        /* Zone selector in form */
-        .zone-selector {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .inventory-inputs {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .inventory-inputs>* {
-            flex: 1;
-            min-width: 100px;
-        }
-
-        .inventory-quantity-inputs {
-            display: flex;
-            gap: 0.5rem;
-            flex: 1;
-        }
-
-        .inventory-quantity-inputs .input-main {
-            flex: 1;
-            min-width: 60px;
+        .seg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--line);
         }
 
         .zone-btn {
-            flex: 1;
-            padding: 0.5rem;
-            border: 2px solid #e5e7eb;
-            background: white;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            min-height: 3rem;
+            padding: 0 1.25rem;
+            background: var(--paper);
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 1.0625rem;
+            text-align: left;
         }
 
-        .zone-btn:hover {
-            border-color: #9ca3af;
-        }
+        .zone-btn:hover { background: var(--hover); }
 
         .zone-btn.active-fresh {
-            background: #d1fae5;
-            border-color: #10b981;
-            color: #065f46;
+            background: var(--frais);
+            color: var(--on-dark);
         }
 
         .zone-btn.active-sec {
-            background: #fef3c7;
-            border-color: #f59e0b;
-            color: #92400e;
+            background: var(--sec);
+            color: var(--ink);
         }
 
-        /* Inventory zone filter */
-        .zone-filter {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
+        /* Rayons */
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line-soft);
+            border-top: 1px solid var(--line);
         }
 
-        .zone-filter-btn {
-            padding: 0.5rem 1rem;
-            border: none;
-            background: #f1f5f9;
-            border-radius: 8px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
+        @media (min-width: 900px) {
+            .cats { grid-template-columns: repeat(9, 1fr); }
         }
 
-        .zone-filter-btn.active {
-            background: linear-gradient(135deg, #255825, #1e7a1e);
-            color: white;
-            box-shadow: 0 2px 8px rgba(37,88,37,0.4);
-        }
-
-        .expiry-warning {
-            background: #fef3c7;
-            border: 1px solid #f59e0b;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            color: #92400e;
-            margin-left: 0.5rem;
-        }
-
-        .stock-bar {
-            height: 4px;
-            background: #e5e7eb;
-            border-radius: 2px;
-            margin-top: 0.5rem;
-            overflow: hidden;
-        }
-
-        .stock-bar-fill {
-            height: 100%;
-            border-radius: 2px;
-            transition: width 0.3s;
-        }
-
-        .stock-bar-fill.high {
-            background: #10b981;
-        }
-
-        .stock-bar-fill.medium {
-            background: #f59e0b;
-        }
-
-        .stock-bar-fill.low {
-            background: #ef4444;
-        }
-
-        .item-content {
-            display: flex;
-            gap: 0.75rem;
-            flex: 1;
-        }
-
-        .checkbox {
-            width: 1.25rem;
-            height: 1.25rem;
-            border: 2px solid #d1d5db;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 0.25rem;
-            flex-shrink: 0;
-        }
-
-        .checkbox-checked {
-            background: #10b981;
-            border-color: #10b981;
-            position: relative;
-        }
-
-        .checkbox-checked::after {
-            content: '✓';
-            color: white;
-            position: absolute;
-            top: -3px;
-            left: 2px;
-            font-size: 0.875rem;
-        }
-
-        .item-details {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .item-name {
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 0.25rem;
-            word-wrap: break-word;
-        }
-
-        .item-name-purchased {
-            text-decoration: line-through;
-            color: #6b7280;
-        }
-
-        .recipe-badge {
-            font-size: 0.75rem;
-            background: #dcfce7;
-            color: #255825;
-            padding: 0.25rem 0.5rem;
-            border-radius: 999px;
-            margin-left: 0.5rem;
-            white-space: nowrap;
-        }
-
-        .item-meta {
-            font-size: 0.75rem;
-            color: #6b7280;
-        }
-
-        /* Category badges */
-        .category-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            padding: 0.25rem 0.5rem;
-            border-radius: 999px;
-            font-size: 0.6875rem;
-            font-weight: 600;
-            margin-left: 0.5rem;
-            white-space: nowrap;
-        }
-
-        .category-fruits-legumes {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .category-viandes-poissons {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .category-produits-laitiers {
-            background: #fef9c3;
-            color: #854d0e;
-        }
-
-        .category-boulangerie {
-            background: #fed7aa;
-            color: #9a3412;
-        }
-
-        .category-boissons {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        .category-epicerie {
-            background: #ffedd5;
-            color: #9a3412;
-        }
-
-        .category-surgeles {
-            background: #cffafe;
-            color: #155e75;
-        }
-
-        .category-hygiene-maison {
-            background: #f3e8ff;
-            color: #6b21a8;
-        }
-
-        .category-autre {
-            background: #f1f5f9;
-            color: #475569;
-        }
-
-        /* Category selector in form */
-        .category-selector {
-            display: flex;
-            gap: 0.375rem;
-            margin-bottom: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .category-btn {
-            padding: 0.375rem 0.625rem;
-            border: 2px solid #e5e7eb;
-            background: white;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
-
-        /* Mobile responsive for category selector */
-        @media (max-width: 768px) {
-            .category-selector {
-                gap: 0.25rem;
-            }
-
-            .category-btn {
-                padding: 0.25rem 0.5rem;
-                font-size: 0.625rem;
-            }
-        }
-
-        .category-btn:hover {
-            border-color: #9ca3af;
-            transform: translateY(-1px);
-        }
-
-        .category-btn.active {
-            border-color: currentColor;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .category-btn.active[data-category="fruits-legumes"] {
-            background: #dcfce7;
-            border-color: #22c55e;
-            color: #166534;
-        }
-
-        .category-btn.active[data-category="viandes-poissons"] {
-            background: #fee2e2;
-            border-color: #ef4444;
-            color: #991b1b;
-        }
-
-        .category-btn.active[data-category="produits-laitiers"] {
-            background: #fef9c3;
-            border-color: #eab308;
-            color: #854d0e;
-        }
-
-        .category-btn.active[data-category="boulangerie"] {
-            background: #fed7aa;
-            border-color: #f97316;
-            color: #9a3412;
-        }
-
-        .category-btn.active[data-category="boissons"] {
-            background: #dbeafe;
-            border-color: #3b82f6;
-            color: #1e40af;
-        }
-
-        .category-btn.active[data-category="epicerie"] {
-            background: #ffedd5;
-            border-color: #fb923c;
-            color: #9a3412;
-        }
-
-        .category-btn.active[data-category="surgeles"] {
-            background: #cffafe;
-            border-color: #06b6d4;
-            color: #155e75;
-        }
-
-        .category-btn.active[data-category="hygiene-maison"] {
-            background: #f3e8ff;
-            border-color: #a855f7;
-            color: #6b21a8;
-        }
-
-        .category-btn.active[data-category="autre"] {
-            background: #f1f5f9;
-            border-color: #64748b;
-            color: #475569;
-        }
-
-        .purchased-info {
-            font-size: 0.75rem;
-            color: #10b981;
-            font-weight: 600;
-            margin-top: 0.25rem;
-        }
-
-        .btn-delete {
-            color: #ef4444;
-            background: transparent;
-            border: none;
-            padding: 0.5rem;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-
-        .btn-delete:hover {
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        .quantity-controls {
+        .cat {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-        }
-
-        .btn-qty {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            background: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.125rem;
-            font-weight: bold;
-            color: #255825;
-            transition: all 0.2s;
-        }
-
-        .btn-qty:hover {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-        }
-
-        .qty-value {
-            font-weight: 700;
-            font-size: 1.125rem;
-            min-width: 1.5rem;
-            text-align: center;
-        }
-
-        .low-stock-alert {
-            background: #fee2e2;
-            border: 2px solid #ef4444;
-        }
-
-        .alert-text {
-            color: #ef4444;
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-top: 0.25rem;
-        }
-
-        .empty-state {
-            color: #9ca3af;
-            text-align: center;
-            padding: 3rem 0;
-        }
-
-        .recipes-section {
-            background: rgba(255,255,255,0.97);
-            border-radius: 24px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.22), 0 0 0 1px rgba(255,255,255,0.2) inset;
-            padding: 1.5rem;
-        }
-
-        .recipes-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #1f2937;
-            margin-bottom: 1rem;
-        }
-
-        .recipe-card {
-            background: #dcfce7;
-            border: 2px solid #bbf7d0;
-            border-radius: 16px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .recipe-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-        }
-
-        .recipe-name {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #1f2937;
-        }
-
-        .recipe-meta {
-            font-size: 0.75rem;
-            color: #6b7280;
-            margin-top: 0.25rem;
-        }
-
-        .ingredients-label {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 0.5rem;
-        }
-
-        .ingredients-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .ingredient-tag {
-            background: white;
+            min-height: var(--tap);
             padding: 0.5rem 0.75rem;
-            border-radius: 999px;
+            background: var(--bg);
             font-size: 0.875rem;
-            border: 1px solid #bbf7d0;
+            line-height: 1.15;
+            text-align: left;
         }
 
-        .btn-add-ingredients {
-            width: 100%;
-            padding: 0.75rem;
-            background: linear-gradient(135deg, #255825, #1e7a1e);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 12px rgba(37,88,37,0.35);
+        .cat:hover { background: var(--hover); }
+
+        .cat.active {
+            background: var(--ink);
+            color: var(--on-dark);
         }
 
-        .btn-add-ingredients:hover {
-            background: linear-gradient(135deg, #1a3e1a, #145814);
-            box-shadow: 0 6px 16px rgba(37,88,37,0.5);
+        .cat.active .sw { outline: 1px solid var(--on-dark); }
+
+        .sw {
+            flex: none;
+            display: inline-block;
+            width: 0.75rem;
+            height: 0.75rem;
+            background: var(--c, var(--cat-autre));
         }
 
-        .hidden {
-            display: none;
-        }
-
-        .loading {
-            text-align: center;
-            color: #6b7280;
-            padding: 2rem;
-        }
-
-        /* ========================================
-   RESPONSIVE MOBILE
-   ======================================== */
-
-        @media (max-width: 768px) {
-            body {
-                padding: 0.75rem;
-                font-size: 14px;
-            }
-
-            .container {
-                padding: 0;
-            }
-
-            .welcome-screen {
-                padding: 1rem;
-            }
-
-            .welcome-card {
-                padding: 1.5rem;
-                border-radius: 16px;
-            }
-
-            .welcome-title {
-                font-size: 1.5rem;
-            }
-
-            .welcome-subtitle {
-                font-size: 0.875rem;
-            }
-
-            .input {
-                padding: 0.75rem;
-                font-size: 1rem;
-            }
-
-            .header {
-                padding: 1rem;
-                position: relative;
-                top: auto;
-                border-radius: 16px;
-                margin-bottom: 1rem;
-            }
-
-            .header-top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .app-title {
-                font-size: 1.5rem;
-                line-height: 1.2;
-            }
-
-            .title-accent {
-                display: block;
-            }
-
-            .user-greeting {
-                font-size: 0.875rem;
-            }
-
-            .sync-status {
-                font-size: 0.625rem;
-            }
-
-            /* Tabs - plus compact sur mobile */
-            .tabs {
-                width: 100%;
-                padding: 0.375rem;
-                gap: 0.375rem;
-            }
-
-            .tab {
-                padding: 0.5rem 0.75rem;
-                font-size: 0.75rem;
-                border-radius: 6px;
-            }
-
-            /* Formulaire d'ajout - colonne sur mobile */
-            .add-item-form {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .input-main {
-                width: 100%;
-                padding: 0.75rem 1rem;
-                font-size: 1rem;
-            }
-
-            .btn-primary {
-                width: 100%;
-                padding: 0.75rem 1rem;
-                font-size: 1rem;
-            }
-
-            /* Formulaire de recette */
-            .add-recipe-form {
-                grid-template-columns: 1fr;
-                gap: 0.75rem;
-            }
-
-            .recipe-input-group {
-                flex-direction: column;
-            }
-
-            /* Zone selector dans le formulaire d'inventaire */
-            .zone-selector {
-                width: 100%;
-            }
-
-            .zone-btn {
-                padding: 0.625rem 0.5rem;
-                font-size: 0.8125rem;
-            }
-
-            /* Suggestions */
-            .suggestion-alert {
-                padding: 0.75rem;
-            }
-
-            .suggestion-list {
-                gap: 0.375rem;
-            }
-
-            .suggestion-btn,
-            .ingredient-tag {
-                padding: 0.375rem 0.625rem;
-                font-size: 0.75rem;
-            }
-
-            /* Grid des zones - une seule colonne */
-            .zones-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .zone-card {
-                padding: 1rem;
-                border-radius: 16px;
-            }
-
-            .zone-header {
-                padding-bottom: 0.75rem;
-                margin-bottom: 0.75rem;
-            }
-
-            .zone-icon {
-                padding: 0.5rem;
-                font-size: 1.25rem;
-            }
-
-            .zone-title {
-                font-size: 1rem;
-            }
-
-            .zone-count {
-                font-size: 0.75rem;
-            }
-
-            /* Items */
-            .item {
-                padding: 0.75rem;
-                flex-wrap: wrap;
-                gap: 0.5rem;
-            }
-
-            .item-content {
-                flex: 1;
-                min-width: 0;
-            }
-
-            .item-details {
-                flex: 1;
-            }
-
-            .item-name {
-                font-size: 0.9375rem;
-            }
-
-            .item-meta {
-                font-size: 0.6875rem;
-            }
-
-            .recipe-badge {
-                font-size: 0.625rem;
-                padding: 0.125rem 0.375rem;
-                margin-left: 0.25rem;
-            }
-
-            .checkbox {
-                width: 1.125rem;
-                height: 1.125rem;
-            }
-
-            /* Quantity controls */
-            .quantity-controls {
-                gap: 0.375rem;
-            }
-
-            .btn-qty {
-                width: 28px;
-                height: 28px;
-                font-size: 1rem;
-            }
-
-            .qty-value {
-                font-size: 1rem;
-                min-width: 1.25rem;
-            }
-
-            .btn-delete {
-                padding: 0.375rem;
-                font-size: 0.875rem;
-            }
-
-            /* Recettes */
-            .recipes-section {
-                padding: 1rem;
-                border-radius: 16px;
-            }
-
-            .recipes-title {
-                font-size: 1.25rem;
-                margin-bottom: 0.75rem;
-            }
-
-            .recipe-card {
-                padding: 1rem;
-                border-radius: 12px;
-            }
-
-            .recipe-header {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .recipe-name {
-                font-size: 1rem;
-            }
-
-            .recipe-meta {
-                font-size: 0.6875rem;
-            }
-
-            .ingredients-label {
-                font-size: 0.75rem;
-            }
-
-            .ingredients-tags {
-                gap: 0.375rem;
-            }
-
-            .ingredient-tag {
-                font-size: 0.75rem;
-                padding: 0.25rem 0.5rem;
-            }
-
-            .btn-add-ingredients {
-                padding: 0.625rem;
-                font-size: 0.875rem;
-            }
-
-            /* Inventaire - filtre */
-            .zone-filter {
-                gap: 0.375rem;
-            }
-
-            .zone-filter-btn {
-                padding: 0.375rem 0.75rem;
-                font-size: 0.75rem;
-            }
-
-            /* Inventory form inputs - mobile */
-            .inventory-inputs {
-                flex-direction: column;
-            }
-
-            .inventory-inputs>* {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .inventory-quantity-inputs {
-                flex-wrap: wrap;
-            }
-
-            .inventory-quantity-inputs .input-main {
-                min-width: 80px;
-                flex: 1 1 calc(33.333% - 0.5rem);
-            }
-
-            /* Stock alerts */
-            .alert-text {
-                font-size: 0.6875rem;
-            }
-
-            .low-stock-alert {
-                padding: 0.5rem;
-            }
-
-            /* Import button */
-            #importBtn {
-                font-size: 0.6875rem;
-                padding: 0.25rem 0.5rem;
-            }
-
-            /* Empty states */
-            .empty-state {
-                padding: 2rem 0;
-                font-size: 0.875rem;
-            }
-
-            .loading {
-                padding: 1.5rem;
-                font-size: 0.875rem;
-            }
-        }
-
-        /* Suggestions toggle button */
-        .suggestions-toggle-btn {
-            display: none;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 1rem;
-            padding: 0.6rem 1rem;
-            background: #fffbeb;
-            border: 1.5px solid #fcd34d;
-            border-radius: 10px;
-            color: #92400e;
-            font-weight: 700;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .suggestions-toggle-btn:hover {
-            background: #fef3c7;
-            border-color: #f59e0b;
-        }
-
-        .suggestions-toggle-btn .badge-count {
-            background: #f59e0b;
-            color: white;
-            border-radius: 999px;
-            padding: 0.1rem 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
-        .suggestions-toggle-btn.has-suggestions {
+        /* Outils sous la saisie */
+        .tools { display: flex; flex-wrap: wrap; }
+
+        .tool {
+            flex: 1 1 auto;
             display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: var(--tap);
+            padding: 0.5rem var(--pad);
+            border-top: 1px solid var(--line);
+            font-size: 0.9375rem;
+            text-align: left;
+        }
+
+        .tool:hover { background: var(--hover); }
+        .tool + .tool { border-left: 1px solid var(--line); }
+
+        .suggestions-toggle-btn { display: none; }
+        .suggestions-toggle-btn.has-suggestions { display: flex; }
+
+        .sq {
+            flex: none;
+            width: 0.75rem;
+            height: 0.75rem;
+            background: var(--alerte);
+        }
+
+        .tool-count {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tool-arrow {
+            margin-left: auto;
+            font-size: 0.75rem;
         }
 
         .suggestions-panel {
-            margin-top: 0.75rem;
-            padding: 1rem;
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            border-radius: 12px;
-            animation: slideDown 0.2s ease;
+            padding: 0.75rem var(--pad) 1rem;
+            border-top: 1px solid var(--line);
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-6px); }
-            to   { opacity: 1; transform: translateY(0); }
+        .suggestions-hint {
+            margin-bottom: 0.625rem;
+            font-size: 0.8125rem;
+            color: var(--ink-2);
         }
 
-        /* Très petits écrans */
-        @media (max-width: 360px) {
-            body {
-                padding: 0.5rem;
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .chip {
+            min-height: 2.5rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--paper);
+            border: 1px solid var(--ink);
+            font-size: 0.9375rem;
+            text-align: left;
+        }
+
+        .chip:hover {
+            background: var(--ink);
+            color: var(--on-dark);
+        }
+
+        .chip-qty { color: var(--ink-2); }
+        .chip:hover .chip-qty { color: inherit; }
+
+        /* ---------- Bandeaux (panneaux de rayon) ---------- */
+
+        .band {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 5.5rem;
+            padding: 1.25rem var(--pad) 0.75rem;
+        }
+
+        .band--frais { background: var(--frais); color: var(--on-dark); }
+        .band--sec { background: var(--sec); color: var(--ink); }
+        .band--plain { color: var(--ink); border-bottom: 1px solid var(--line); }
+
+        .band-title,
+        .band-count {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(2.125rem, 8vw, 3.25rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+        }
+
+        .band-count {
+            display: flex;
+            align-items: baseline;
+            gap: 0.375rem;
+            white-space: nowrap;
+        }
+
+        .band-unit {
+            font-family: var(--text);
+            font-weight: 400;
+            font-size: 0.8125rem;
+            letter-spacing: 0;
+        }
+
+        /* ---------- Liste ---------- */
+
+        .aisles { display: grid; }
+
+        @media (min-width: 900px) {
+            .aisles {
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
             }
 
-            .app-title {
-                font-size: 1.25rem;
-            }
+            .aisle + .aisle { border-left: 1px solid var(--line); }
+            .aisle { min-height: 60vh; }
+        }
 
-            .welcome-title {
-                font-size: 1.25rem;
-            }
+        .row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 3.75rem;
+            padding: 0.375rem 0.25rem 0.375rem calc(var(--pad) - 0.6875rem);
+            border-bottom: 1px solid var(--line-soft);
+        }
 
-            .welcome-card {
-                padding: 1.25rem;
-            }
+        .row-body { min-width: 0; }
 
-            .header {
-                padding: 0.75rem;
-            }
+        .row-name {
+            font-size: 1.0625rem;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
 
-            .tab {
-                padding: 0.375rem 0.5rem;
-                font-size: 0.6875rem;
-            }
+        .row-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 0.375rem;
+            margin-top: 0.125rem;
+            font-size: 0.8125rem;
+            color: var(--ink-2);
+        }
 
-            .input,
-            .input-main {
-                font-size: 0.9375rem;
-                padding: 0.625rem 0.75rem;
-            }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            color: var(--ink);
+        }
 
-            .btn,
-            .btn-primary {
-                font-size: 0.9375rem;
-                padding: 0.625rem 0.75rem;
-            }
+        .tag .sw {
+            width: 0.625rem;
+            height: 0.625rem;
+        }
 
-            .item {
-                padding: 0.5rem;
-            }
+        .is-done .row-name {
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+            color: var(--ink-2);
+        }
 
-            .item-name {
-                font-size: 0.875rem;
-            }
+        .is-done .tag { color: var(--ink-2); }
 
-            .zone-card {
-                padding: 0.75rem;
+        /* Case à cocher carrée */
+        .check {
+            position: relative;
+            width: var(--tap);
+            height: var(--tap);
+        }
+
+        .check::before {
+            content: '';
+            position: absolute;
+            inset: 0.6875rem;
+            border: 2px solid var(--ink);
+            background: var(--paper);
+        }
+
+        .check[aria-checked="true"]::before { background: var(--ink); }
+
+        .check[aria-checked="true"]::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0.375rem;
+            height: 0.6875rem;
+            border: solid var(--on-dark);
+            border-width: 0 2px 2px 0;
+            transform: translate(-50%, -60%) rotate(45deg);
+        }
+
+        .check:hover::before { background: var(--hover); }
+        .check[aria-checked="true"]:hover::before { background: #3A3A36; }
+
+        .del {
+            width: var(--tap);
+            height: var(--tap);
+            font-size: 1.5rem;
+            line-height: 1;
+            color: var(--ink-2);
+        }
+
+        .del:hover {
+            background: var(--hover);
+            color: var(--alerte);
+        }
+
+        .empty-state,
+        .loading {
+            padding: 1.25rem var(--pad);
+            color: var(--ink-2);
+        }
+
+        /* ---------- Recettes ---------- */
+
+        .recipe {
+            display: grid;
+            gap: 0.875rem 1.5rem;
+            padding: 1.25rem var(--pad);
+            border-bottom: 1px solid var(--line);
+        }
+
+        @media (min-width: 900px) {
+            .recipe {
+                grid-template-columns: 1fr 2fr auto;
+                align-items: start;
             }
         }
 
-        /* Support pour les écransavec encoche (notch) */
-        @supports (padding-top: env(safe-area-inset-top)) {
-            body {
-                padding-top: max(0.75rem, env(safe-area-inset-top));
-                padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-                padding-left: max(0.75rem, env(safe-area-inset-left));
-                padding-right: max(0.75rem, env(safe-area-inset-right));
-            }
-
-            .header {
-                padding-top: max(1rem, env(safe-area-inset-top));
-            }
+        .recipe-name {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 1.5rem;
+            line-height: 1;
+            overflow-wrap: anywhere;
         }
 
-        /* Mode paysage sur mobile */
-        @media (max-height: 500px) and (orientation: landscape) {
-            .welcome-screen {
-                min-height: auto;
-                padding: 1rem 0;
+        .recipe-meta {
+            margin-top: 0.375rem;
+            font-size: 0.8125rem;
+            color: var(--ink-2);
+        }
+
+        .ingredients {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 1rem;
+        }
+
+        .ingredients li:not(:last-child)::after {
+            content: '·';
+            margin: 0 0.5rem;
+            color: var(--ink-2);
+        }
+
+        .recipe-actions {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+
+        .btn-line {
+            flex: 1 1 auto;
+            min-height: var(--tap);
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--ink);
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .btn-line:hover {
+            background: var(--ink);
+            color: var(--on-dark);
+        }
+
+        /* ---------- Stock ---------- */
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .filter {
+            min-height: var(--tap);
+            padding: 0.5rem var(--pad);
+            border-left: 1px solid var(--line);
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .filter:first-child { border-left: 0; }
+        .filter:hover { background: var(--hover); }
+
+        .filter.active {
+            background: var(--ink);
+            color: var(--on-dark);
+        }
+
+        .subhead {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 1.75rem var(--pad) 0.5rem;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .subhead .sq { width: 0.875rem; height: 0.875rem; }
+
+        .subhead--warn .sq {
+            background: transparent;
+            border: 2px solid var(--alerte);
+        }
+
+        .subhead--ok .sq {
+            background: transparent;
+            border: 2px solid var(--ink);
+        }
+
+        .subhead-count { margin-left: auto; }
+
+        .row--stock {
+            grid-template-columns: 1fr auto auto;
+            padding-left: var(--pad);
+        }
+
+        @media (min-width: 900px) {
+            .stock-rows {
+                columns: 2;
+                column-gap: 0;
+                column-rule: 1px solid var(--line-soft);
             }
 
-            .welcome-card {
-                padding: 1rem;
-                max-width: 400px;
-            }
+            .stock-rows .row { break-inside: avoid; }
+        }
 
-            .header {
-                position: relative;
-                top: auto;
+        .qty {
+            display: flex;
+            align-items: center;
+        }
+
+        .qty-btn {
+            width: var(--tap);
+            height: var(--tap);
+            border: 1px solid var(--ink);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .qty-btn:hover {
+            background: var(--ink);
+            color: var(--on-dark);
+        }
+
+        .qty-val {
+            min-width: 4.5rem;
+            padding: 0 0.375rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.0625rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .qty-val small {
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: var(--ink-2);
+        }
+
+        .is-empty .qty-val { color: var(--alerte); }
+
+        /* ---------- Message temporaire ---------- */
+
+        .toast {
+            position: fixed;
+            left: var(--pad);
+            right: var(--pad);
+            bottom: calc(1rem + env(safe-area-inset-bottom));
+            z-index: 100;
+            max-width: 28rem;
+            margin: 0 auto;
+            padding: 0.875rem 1rem;
+            background: var(--ink);
+            color: var(--on-dark);
+            font-size: 0.9375rem;
+            opacity: 0;
+            transform: translateY(150%);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Main App (no welcome screen) -->
-    <div id="mainApp" class="container">
-        <div class="header">
-            <div class="header-top">
-                <div>
-                    <h1 class="app-title">Les Courses <span class="title-accent" id="monthTitle"></span></h1>
-                    <p class="user-greeting">Bonjour, <span class="user-name" id="userName">@User</span> 👋</p>
-                    <p class="sync-status" id="syncStatus">🔄 Connexion à Firebase...</p>
+    <div id="mainApp" class="app">
+        <header class="masthead">
+            <div class="masthead-top">
+                <h1 class="brand">Courses <span class="brand-month" id="monthTitle"></span></h1>
+                <p class="sync" id="syncStatus" data-state="pending" role="status">Connexion…</p>
+            </div>
+            <nav class="tabs" aria-label="Sections">
+                <button class="tab active" id="tabListe" aria-current="page" onclick="switchTab('liste')">Liste</button>
+                <button class="tab" id="tabRecettes" onclick="switchTab('recettes')">Recettes</button>
+                <button class="tab" id="tabInventaire" onclick="switchTab('inventaire')">Stock</button>
+            </nav>
+        </header>
+
+        <section class="composer" aria-label="Ajouter">
+            <!-- Liste : ajouter un article -->
+            <div id="addItemForm">
+                <div class="field-row">
+                    <label for="newItem" class="visually-hidden">Article à ajouter</label>
+                    <input type="text" id="newItem" class="field" placeholder="Ajouter un article…" autocomplete="off" enterkeyhint="done">
+                    <button class="btn-add" onclick="addItem()">Ajouter</button>
                 </div>
 
-                <div class="tabs">
-                    <button class="tab active" onclick="switchTab('liste')" id="tabListe">🛒 Liste</button>
-                    <button class="tab" onclick="switchTab('recettes')" id="tabRecettes">👨‍🍳 Recettes</button>
-                    <button class="tab" onclick="switchTab('inventaire')" id="tabInventaire">🏠 Inventaire</button>
+                <div class="cats" id="categorySelector" role="group" aria-label="Rayon">
+                    <button type="button" class="cat" data-category="fruits-legumes" aria-pressed="false" onclick="selectCategory('fruits-legumes')"><i class="sw" style="--c: var(--cat-fruits-legumes)"></i>Fruits &amp; légumes</button>
+                    <button type="button" class="cat" data-category="viandes-poissons" aria-pressed="false" onclick="selectCategory('viandes-poissons')"><i class="sw" style="--c: var(--cat-viandes-poissons)"></i>Viande &amp; poisson</button>
+                    <button type="button" class="cat" data-category="produits-laitiers" aria-pressed="false" onclick="selectCategory('produits-laitiers')"><i class="sw" style="--c: var(--cat-produits-laitiers)"></i>Crèmerie</button>
+                    <button type="button" class="cat" data-category="boulangerie" aria-pressed="false" onclick="selectCategory('boulangerie')"><i class="sw" style="--c: var(--cat-boulangerie)"></i>Boulangerie</button>
+                    <button type="button" class="cat" data-category="boissons" aria-pressed="false" onclick="selectCategory('boissons')"><i class="sw" style="--c: var(--cat-boissons)"></i>Boissons</button>
+                    <button type="button" class="cat" data-category="epicerie" aria-pressed="false" onclick="selectCategory('epicerie')"><i class="sw" style="--c: var(--cat-epicerie)"></i>Épicerie</button>
+                    <button type="button" class="cat" data-category="surgeles" aria-pressed="false" onclick="selectCategory('surgeles')"><i class="sw" style="--c: var(--cat-surgeles)"></i>Surgelés</button>
+                    <button type="button" class="cat" data-category="hygiene-maison" aria-pressed="false" onclick="selectCategory('hygiene-maison')"><i class="sw" style="--c: var(--cat-hygiene-maison)"></i>Maison</button>
+                    <button type="button" class="cat active" data-category="autre" aria-pressed="true" onclick="selectCategory('autre')"><i class="sw" style="--c: var(--cat-autre)"></i>Autre</button>
+                </div>
+
+                <div class="tools">
+                    <button id="suggestionsToggleBtn" class="tool suggestions-toggle-btn" aria-expanded="false" aria-controls="stockSuggestions" onclick="toggleSuggestionsPanel()">
+                        <span class="sq" aria-hidden="true"></span>
+                        À racheter <span class="tool-count" id="suggestionsCount">0</span>
+                        <span class="tool-arrow" id="suggestionsArrow" aria-hidden="true">▼</span>
+                    </button>
+                    <button id="clearPurchasedBtn" class="tool" onclick="clearPurchased()" style="display:none;">Retirer les articles achetés</button>
+                </div>
+
+                <div id="stockSuggestions" class="suggestions-panel hidden">
+                    <p class="suggestions-hint">Stock bas à la maison. Touchez un article pour l'ajouter à la liste.</p>
+                    <div id="suggestionsList" class="chips"></div>
                 </div>
             </div>
 
-            <!-- Add Item Form -->
-            <div id="addItemForm" class="add-item-form">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.25rem;">
-                    <div class="category-selector" id="categorySelector" style="margin-bottom:0;">
-                    <button type="button" class="category-btn active" data-category="autre"
-                        onclick="selectCategory('autre')">📦</button>
-                    <button type="button" class="category-btn" data-category="fruits-legumes"
-                        onclick="selectCategory('fruits-legumes')">🍎</button>
-                    <button type="button" class="category-btn" data-category="viandes-poissons"
-                        onclick="selectCategory('viandes-poissons')">🥩</button>
-                    <button type="button" class="category-btn" data-category="produits-laitiers"
-                        onclick="selectCategory('produits-laitiers')">🧈</button>
-                    <button type="button" class="category-btn" data-category="boulangerie"
-                        onclick="selectCategory('boulangerie')">🍞</button>
-                    <button type="button" class="category-btn" data-category="boissons"
-                        onclick="selectCategory('boissons')">🥤</button>
-                    <button type="button" class="category-btn" data-category="epicerie"
-                        onclick="selectCategory('epicerie')">🍝</button>
-                    <button type="button" class="category-btn" data-category="surgeles"
-                        onclick="selectCategory('surgeles')">🧊</button>
-                    <button type="button" class="category-btn" data-category="hygiene-maison"
-                        onclick="selectCategory('hygiene-maison')">🧹</button>
-                    </div>
-                    <button class="btn-clear-purchased" id="clearPurchasedBtn" onclick="clearPurchased()" style="display:none;">🗑️ Vider achetés</button>
-                </div>
-                <input type="text" id="newItem" class="input-main" placeholder="Ajouter...">
-                <button class="btn-primary" onclick="addItem()">+ Ajouter</button>
-            </div>
-
-            <!-- Add Recipe Form -->
-            <div id="addRecipeForm" class="add-recipe-form hidden">
-                <input type="text" id="recipeName" class="input-main" placeholder="Nom de la recette...">
-                <div class="recipe-input-group">
-                    <input type="text" id="recipeIngredients" class="input-main"
-                        placeholder="Ingrédients (séparés par des virgules)...">
-                    <button class="btn-primary" onclick="addRecipe()">+</button>
+            <!-- Recettes : ajouter une recette -->
+            <div id="addRecipeForm" class="hidden">
+                <div class="ruled recipe-form">
+                    <label class="f">
+                        <span class="f-label">Recette</span>
+                        <input type="text" id="recipeName" class="field" placeholder="ex. Lasagnes" autocomplete="off">
+                    </label>
+                    <label class="f">
+                        <span class="f-label">Ingrédients, séparés par des virgules</span>
+                        <input type="text" id="recipeIngredients" class="field" placeholder="ex. pâtes, tomates, mozzarella" autocomplete="off">
+                    </label>
+                    <button class="btn-add" onclick="addRecipe()">Ajouter</button>
                 </div>
             </div>
 
-            <!-- Add Inventory Form -->
+            <!-- Stock : ajouter un article -->
             <div id="addInventoryForm" class="hidden">
-                <div class="add-item-form" style="flex-direction: column;">
-                    <div class="zone-selector">
-                        <button type="button" class="zone-btn active-fresh" onclick="selectInventoryZone('frais')"
-                            id="zoneFraisBtn">
-                            ❄️ Frais
-                        </button>
-                        <button type="button" class="zone-btn" onclick="selectInventoryZone('sec')" id="zoneSecBtn">
-                            📦 Sec
-                        </button>
+                <div class="ruled stock-form">
+                    <div class="seg" role="group" aria-label="Zone">
+                        <button type="button" class="zone-btn active-fresh" id="zoneFraisBtn" aria-pressed="true" onclick="selectInventoryZone('frais')">Frais</button>
+                        <button type="button" class="zone-btn" id="zoneSecBtn" aria-pressed="false" onclick="selectInventoryZone('sec')">Sec</button>
                     </div>
-                    <div class="inventory-inputs">
-                        <input type="text" id="newInventoryItem" class="input-main" placeholder="Nom de l'article...">
-                        <div class="inventory-quantity-inputs">
-                            <input type="number" id="inventoryQuantity" class="input-main" placeholder="Qté" value="1">
-                            <input type="number" id="inventoryThreshold" class="input-main" placeholder="Seuil"
-                                value="1">
-                            <select id="inventoryUnit" class="input-main unit-select">
-                                <option value="pcs">pcs</option>
-                                <option value="L">Litre(s)</option>
-                                <option value="kg">kg</option>
-                                <option value="g">g</option>
-                                <option value="ml">ml</option>
-                                <option value="bouteille">bouteille(s)</option>
-                                <option value="boîte">boîte(s)</option>
-                                <option value="pot">pot(s)</option>
-                                <option value="sachet">sachet(s)</option>
-                                <option value="paquet">paquet(s)</option>
-                                <option value="rouleau">rouleau(x)</option>
-                                <option value="barquette">barquette(s)</option>
-                            </select>
-                        </div>
-                        <button class="btn-primary" onclick="addInventoryItem()">Ajouter</button>
+                    <label class="f f--name">
+                        <span class="f-label">Article</span>
+                        <input type="text" id="newInventoryItem" class="field" placeholder="ex. Farine" autocomplete="off">
+                    </label>
+                    <label class="f">
+                        <span class="f-label">Quantité</span>
+                        <input type="number" id="inventoryQuantity" class="field" value="1" min="0" inputmode="numeric">
+                    </label>
+                    <label class="f">
+                        <span class="f-label">Alerte à</span>
+                        <input type="number" id="inventoryThreshold" class="field" value="1" min="0" inputmode="numeric">
+                    </label>
+                    <label class="f">
+                        <span class="f-label">Unité</span>
+                        <select id="inventoryUnit" class="field">
+                            <option value="pcs">pcs</option>
+                            <option value="L">Litre(s)</option>
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="ml">ml</option>
+                            <option value="bouteille">bouteille(s)</option>
+                            <option value="boîte">boîte(s)</option>
+                            <option value="pot">pot(s)</option>
+                            <option value="sachet">sachet(s)</option>
+                            <option value="paquet">paquet(s)</option>
+                            <option value="rouleau">rouleau(x)</option>
+                            <option value="barquette">barquette(s)</option>
+                        </select>
+                    </label>
+                    <button class="btn-add" onclick="addInventoryItem()">Ajouter</button>
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <!-- Liste -->
+            <div id="listeTab" class="aisles">
+                <section class="aisle" aria-labelledby="titleFrais">
+                    <header class="band band--frais">
+                        <h2 class="band-title" id="titleFrais">Frais</h2>
+                        <p class="band-count"><span id="freshCount">0</span><span class="band-unit">à prendre</span></p>
+                    </header>
+                    <div id="freshItems">
+                        <p class="loading">Chargement…</p>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <!-- Suggestions Stock -->
-            <button id="suggestionsToggleBtn" class="suggestions-toggle-btn" onclick="toggleSuggestionsPanel()">
-                💡 Suggestions de rachat <span class="badge-count" id="suggestionsCount">0</span>
-                <span id="suggestionsArrow" style="margin-left:auto;">▼</span>
-            </button>
-            <div id="stockSuggestions" class="suggestions-panel hidden">
-                <div id="suggestionsList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
-            </div>
-        </div>
-
-        <!-- Liste Tab -->
-        <div id="listeTab" class="zones-grid">
-            <div class="zone-card zone-fresh">
-                <div class="zone-header">
-                    <div class="zone-icon zone-fresh-icon">❄️</div>
-                    <div>
-                        <h2 class="zone-title">Espace Frais</h2>
-                        <p class="zone-count" id="freshCount">0 article(s)</p>
+                <section class="aisle" aria-labelledby="titleSec">
+                    <header class="band band--sec">
+                        <h2 class="band-title" id="titleSec">Sec</h2>
+                        <p class="band-count"><span id="secCount">0</span><span class="band-unit">à prendre</span></p>
+                    </header>
+                    <div id="secItems">
+                        <p class="loading">Chargement…</p>
                     </div>
-                </div>
-                <div id="freshItems" class="items-list">
-                    <p class="loading">Chargement...</p>
-                </div>
+                </section>
             </div>
 
-            <div class="zone-card zone-sec">
-                <div class="zone-header">
-                    <div class="zone-icon zone-sec-icon">📦</div>
-                    <div>
-                        <h2 class="zone-title">Espace Sec</h2>
-                        <p class="zone-count" id="secCount">0 article(s)</p>
-                    </div>
+            <!-- Recettes -->
+            <section id="recettesTab" class="hidden" aria-labelledby="titleRecettes">
+                <header class="band band--plain">
+                    <h2 class="band-title" id="titleRecettes">Recettes de la semaine</h2>
+                    <p class="band-count"><span id="recipesCount">0</span></p>
+                </header>
+                <div id="recipesList">
+                    <p class="loading">Chargement…</p>
                 </div>
-                <div id="secItems" class="items-list">
-                    <p class="loading">Chargement...</p>
-                </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Recettes Tab -->
-        <div id="recettesTab" class="recipes-section hidden">
-            <h2 class="recipes-title">👨‍🍳 Recettes de la Semaine</h2>
-            <div id="recipesList">
-                <p class="loading">Chargement...</p>
-            </div>
-        </div>
-
-        <!-- Inventaire Tab -->
-        <div id="inventaireTab" class="zones-grid hidden">
-            <div class="zone-card" style="grid-column: 1 / -1;">
-                <div class="zone-header">
-                    <div class="zone-icon zone-sec-icon">🏠</div>
-                    <div>
-                        <h2 class="zone-title">Stock Maison</h2>
-                        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-                            <p class="zone-count" id="inventoryCount">0 article(s)</p>
-                            <button id="importBtn" class="recipe-badge hidden" style="border: none; cursor: pointer;"
-                                onclick="importInitialInventory()">📥 Importer liste initiale</button>
-                        </div>
-                    </div>
+            <!-- Stock -->
+            <section id="inventaireTab" class="hidden" aria-labelledby="titleStock">
+                <header class="band band--plain">
+                    <h2 class="band-title" id="titleStock">Stock maison</h2>
+                    <p class="band-count"><span id="inventoryCount">0</span><span class="band-unit">articles</span></p>
+                </header>
+                <div class="filters" role="group" aria-label="Filtrer par zone">
+                    <button class="filter active" id="filterAll" aria-pressed="true" onclick="filterInventory('all')">Tout</button>
+                    <button class="filter" id="filterFrais" aria-pressed="false" onclick="filterInventory('frais')">Frais</button>
+                    <button class="filter" id="filterSec" aria-pressed="false" onclick="filterInventory('sec')">Sec</button>
                 </div>
-
-                <!-- Zone Filter -->
-                <div class="zone-filter">
-                    <button class="zone-filter-btn active" onclick="filterInventory('all')" id="filterAll">Tous</button>
-                    <button class="zone-filter-btn" onclick="filterInventory('frais')" id="filterFrais">❄️
-                        Frais</button>
-                    <button class="zone-filter-btn" onclick="filterInventory('sec')" id="filterSec">📦 Sec</button>
+                <button id="importBtn" class="btn-line hidden" onclick="importInitialInventory()">Importer la liste initiale</button>
+                <div id="inventoryList">
+                    <p class="loading">Chargement…</p>
                 </div>
-
-                <div id="inventoryList" class="items-list">
-                    <p class="loading">Chargement...</p>
-                </div>
-            </div>
-        </div>
+            </section>
+        </main>
     </div>
 
     <!-- Firebase FIRESTORE (pas Realtime Database) -->
@@ -1687,17 +987,34 @@
             'hygiene-maison': ['savon', 'shampooing', 'dentifrice', 'brosse à dents', 'papier', 'toinette', 'lessive', 'adoucissant', 'nettoyant', 'désinfectant', 'spray', 'éponge', 'sac poubelle', 'rouleau', 'coton', 'compresse', 'bandage', 'doliprane', 'médicament']
         };
 
-        const categoryIcons = {
-            'fruits-legumes': '🍎',
-            'viandes-poissons': '🥩',
-            'produits-laitiers': '🧈',
-            'boulangerie': '🍞',
-            'boissons': '🥤',
-            'epicerie': '🍝',
-            'surgeles': '🧊',
-            'hygiene-maison': '🧹',
-            'autre': '📦'
+        const categoryLabels = {
+            'fruits-legumes': 'Fruits & légumes',
+            'viandes-poissons': 'Viande & poisson',
+            'produits-laitiers': 'Crèmerie',
+            'boulangerie': 'Boulangerie',
+            'boissons': 'Boissons',
+            'epicerie': 'Épicerie',
+            'surgeles': 'Surgelés',
+            'hygiene-maison': 'Maison',
+            'autre': 'Autre'
         };
+
+        // Échappe le texte saisi avant de l'insérer dans le HTML
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        // « 19 déc. 14:32 » à partir d'un Timestamp Firestore, sinon le texte enregistré sans les secondes
+        function fmtDate(ts, fallback) {
+            const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : null;
+            if (!d) return String(fallback || '').replace(/:\d{2}$/, '');
+            return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' '
+                + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function setSync(state, label) {
+            const el = document.getElementById('syncStatus');
+            el.dataset.state = state;
+            el.textContent = label;
+        }
 
         // Fonction pour détecter automatiquement la catégorie
         function detectCategory(itemName) {
@@ -1713,11 +1030,10 @@
         // Fonction pour sélectionner une catégorie
         window.selectCategory = function (category) {
             selectedCategory = category;
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.dataset.category === category) {
-                    btn.classList.add('active');
-                }
+            document.querySelectorAll('.cat').forEach(btn => {
+                const isActive = btn.dataset.category === category;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
             });
         };
 
@@ -1737,10 +1053,10 @@
             console.log('📦 Articles mis à jour:', items.length);
             renderItems();
             updateSuggestions();
-            document.getElementById('syncStatus').textContent = '🌐 Synchronisé en temps réel';
+            setSync('ok', 'Synchronisé');
         }, (error) => {
             console.error('❌ Erreur connexion items:', error);
-            document.getElementById('syncStatus').textContent = '❌ Erreur de connexion';
+            setSync('error', 'Hors connexion');
         });
 
         onSnapshot(recipesQuery, (snapshot) => {
@@ -1774,11 +1090,11 @@
 
         // Auto-afficher l'app directement
         document.getElementById('mainApp').classList.remove('hidden');
-        document.getElementById('userName').textContent = '@' + userName;
 
         // Mois courant en français
-        const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-        document.getElementById('monthTitle').textContent = 'de ' + months[new Date().getMonth()];
+        const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+        const now = new Date();
+        document.getElementById('monthTitle').textContent = months[now.getMonth()] + ' ' + now.getFullYear();
 
         // Toast notification
         function showToast(msg) {
@@ -1787,6 +1103,7 @@
                 t = document.createElement('div');
                 t.id = 'appToast';
                 t.className = 'toast';
+                t.setAttribute('role', 'status');
                 document.body.appendChild(t);
             }
             t.textContent = msg;
@@ -1817,7 +1134,7 @@
             // Vérifier l'inventaire - juste un hint visuel, pas de confirmation bloquante
             const inventoryItem = inventory.find(i => i.name.toLowerCase() === itemName.toLowerCase());
             if (inventoryItem && inventoryItem.quantity > inventoryItem.threshold) {
-                showToast(`📦 Déjà en stock : ${inventoryItem.quantity} ${inventoryItem.unit || ''} de "${itemName}"`);
+                showToast(`Déjà en stock : ${inventoryItem.quantity} ${inventoryItem.unit || ''} de « ${itemName} »`);
             }
 
             const item = {
@@ -1835,10 +1152,10 @@
             try {
                 await addDoc(collection(db, 'grocery-items'), item);
                 input.value = '';
-                showToast('✅ "' + itemName + '" ajouté !');
+                showToast(`« ${itemName} » ajouté à la liste`);
             } catch (error) {
                 console.error('❌ Erreur ajout:', error.message);
-                showToast('❌ Erreur : ' + error.message);
+                showToast('Erreur : ' + error.message);
             }
         };
 
@@ -1877,15 +1194,7 @@
                 console.log('✅ Recette ajoutée avec ID:', docRef.id);
                 nameInput.value = '';
                 ingredientsInput.value = '';
-                // Feedback visuel de succès
-                const btn = document.querySelector('#addRecipeForm .btn-primary');
-                btn.textContent = '✓ Ajouté!';
-                btn.style.background = '#10b981';
-                setTimeout(() => {
-                    btn.textContent = '+';
-                    btn.style.background = '';
-                }, 1500);
-                console.log('✅ Recette ajoutée');
+                showToast(`Recette « ${name} » ajoutée`);
             } catch (error) {
                 console.error('❌ Erreur détaillée recette:', error);
                 console.error('Code erreur:', error.code);
@@ -1931,7 +1240,7 @@
                 await updateDoc(doc(db, 'inventory-items', existingItem.id), {
                     quantity: newQty
                 });
-                showToast(`📦 "${item.name}" → stock mis à jour (${newQty})`);
+                showToast(`« ${item.name} » : stock passé à ${newQty}`);
             } else {
                 // Créer un nouvel article dans l'inventaire
                 await addDoc(collection(db, 'inventory-items'), {
@@ -1943,7 +1252,7 @@
                     category: item.category || detectCategory(item.name),
                     timestamp: new Date()
                 });
-                showToast(`📦 "${item.name}" ajouté au stock`);
+                showToast(`« ${item.name} » ajouté au stock`);
             }
         }
 
@@ -1952,7 +1261,7 @@
             if (purchased.length === 0) { showToast('Aucun article acheté à effacer'); return; }
             try {
                 await Promise.all(purchased.map(i => deleteDoc(doc(db, 'grocery-items', i.id))));
-                showToast(`�️ ${purchased.length} article(s) acheté(s) effacé(s)`);
+                showToast(`${purchased.length} article(s) retiré(s) de la liste`);
             } catch (error) {
                 console.error('❌ Erreur clearPurchased:', error);
             }
@@ -2012,12 +1321,7 @@
                 thresholdInput.value = '1';
                 unitSelect.value = 'pcs';
 
-                // Feedback visuel
-                input.placeholder = '✓ Ajouté!';
-                setTimeout(() => {
-                    input.placeholder = "Nom de l'article...";
-                }, 1500);
-                console.log('✅ Article d\'inventaire ajouté');
+                showToast(`« ${itemName} » ajouté au stock`);
             } catch (error) {
                 console.error('❌ Erreur détaillée inventaire:', error);
                 console.error('Code erreur:', error.code);
@@ -2101,7 +1405,7 @@
 
             const btn = document.getElementById('importBtn');
             btn.disabled = true;
-            btn.textContent = "⌛ Import en cours...";
+            btn.textContent = "Import en cours…";
 
             for (const item of initialInventory) {
                 const docData = {
@@ -2128,7 +1432,7 @@
                     });
                     renderInventory();
                 });
-                alert('✅ Inventaire initial importé avec succès !');
+                showToast('Inventaire initial importé');
             }, 1000);
         };
         // Articles non-vitaux (toujours OK même si stock bas)
@@ -2136,7 +1440,7 @@
 
         function renderInventory() {
             const container = document.getElementById('inventoryList');
-            document.getElementById('inventoryCount').textContent = inventory.length + ' article(s)';
+            document.getElementById('inventoryCount').textContent = inventory.length;
 
             // Apply filter
             let filteredInventory = inventory.filter(item => {
@@ -2157,63 +1461,39 @@
             }
 
             // Séparer en catégories
-            const lowStock = filteredInventory.filter(item => item.quantity <= item.threshold && !isNonVital(item.name));
+            const lowStock = filteredInventory.filter(item => item.quantity > 0 && item.quantity <= item.threshold && !isNonVital(item.name));
             const goodStock = filteredInventory.filter(item => item.quantity > item.threshold || isNonVital(item.name));
             const emptyStock = filteredInventory.filter(item => item.quantity === 0 && !isNonVital(item.name));
 
-            let html = '';
+            const section = (mod, title, list) => list.length === 0 ? '' : `
+                <section>
+                    <h3 class="subhead subhead--${mod}"><span class="sq" aria-hidden="true"></span>${title}<span class="subhead-count">${list.length}</span></h3>
+                    <div class="stock-rows">${list.map(createInventoryItemHTML).join('')}</div>
+                </section>`;
 
-            // Section: Rupture (0)
-            if (emptyStock.length > 0) {
-                html += `
-                    <div class="inventory-section">
-                        <h3 class="section-title" style="color: #ef4444; margin: 1rem 0 0.5rem 0;">⚠️ Rupture (${emptyStock.length})</h3>
-                        ${emptyStock.map(item => createInventoryItemHTML(item)).join('')}
-                    </div>
-                `;
-            }
-
-            // Section: Bientôt en rupture
-            if (lowStock.length > 0) {
-                html += `
-                    <div class="inventory-section">
-                        <h3 class="section-title" style="color: #f97316; margin: 1rem 0 0.5rem 0;">🔔 Bientôt en rupture (${lowStock.length})</h3>
-                        ${lowStock.map(item => createInventoryItemHTML(item)).join('')}
-                    </div>
-                `;
-            }
-
-            // Section: Stock OK
-            if (goodStock.length > 0) {
-                html += `
-                    <div class="inventory-section">
-                        <h3 class="section-title" style="color: #10b981; margin: 1rem 0 0.5rem 0;">✅ Stock OK (${goodStock.length})</h3>
-                        ${goodStock.map(item => createInventoryItemHTML(item)).join('')}
-                    </div>
-                `;
-            }
-
-            container.innerHTML = html;
+            container.innerHTML =
+                section('alerte', 'Rupture', emptyStock) +
+                section('warn', 'Stock bas', lowStock) +
+                section('ok', 'En stock', goodStock);
             updateSuggestions();
         }
 
         function createInventoryItemHTML(item) {
-            const isLow = item.quantity <= item.threshold;
+            const qty = item.quantity || 0;
+            const unit = esc(item.unit || '');
+            const name = esc(item.name);
             return `
-                <div class="item ${item.zone === 'froid' ? 'item-cold' : 'item-dry'} ${isLow ? 'low-stock-alert' : ''}">
-                    <div class="item-content">
-                        <div class="item-details">
-                            <p class="item-name">${item.name}</p>
-                            <p class="item-meta">Seuil: ${item.threshold} ${item.unit || ''}</p>
-                            ${isLow ? '<p class="alert-text">⚠️ Stock bas !</p>' : ''}
-                        </div>
-                        <div class="quantity-controls">
-                            <button class="btn-qty" onclick="updateInventoryQuantity('${item.id}', -1)">-</button>
-                            <span class="qty-value">${item.quantity || 0} ${item.unit || ''}</span>
-                            <button class="btn-qty" onclick="updateInventoryQuantity('${item.id}', 1)">+</button>
-                        </div>
+                <div class="row row--stock ${qty === 0 ? 'is-empty' : ''}">
+                    <div class="row-body">
+                        <p class="row-name">${name}</p>
+                        <p class="row-meta">Alerte à ${esc(item.threshold)} ${unit} · ${item.zone === 'froid' ? 'Frais' : 'Sec'}</p>
                     </div>
-                    <button class="btn-delete" onclick="deleteInventoryItem('${item.id}')">🗑️</button>
+                    <div class="qty" role="group" aria-label="Quantité : ${name}">
+                        <button class="qty-btn" aria-label="Retirer 1" onclick="updateInventoryQuantity('${item.id}', -1)">−</button>
+                        <span class="qty-val">${qty}<small> ${unit}</small></span>
+                        <button class="qty-btn" aria-label="Ajouter 1" onclick="updateInventoryQuantity('${item.id}', 1)">+</button>
+                    </div>
+                    <button class="del" aria-label="Supprimer ${name} du stock" onclick="deleteInventoryItem('${item.id}')">×</button>
                 </div>
             `;
         }
@@ -2233,13 +1513,15 @@
             if (lowStockItems.length > 0 && activeTab === 'liste') {
                 countBadge.textContent = lowStockItems.length;
                 toggleBtn.classList.add('has-suggestions');
+                // Le nom passe par data-name : une apostrophe (« Huile d'olive ») ne casse plus le bouton
                 suggestionsList.innerHTML = lowStockItems.map(item => `
-                    <button class="ingredient-tag" onclick="addItemFromSuggestion('${item.name}')" style="cursor: pointer; background: #fff;">
-                        + ${item.name} (${item.quantity})
+                    <button class="chip" data-name="${esc(item.name)}" onclick="addItemFromSuggestion(this.dataset.name)">
+                        + ${esc(item.name)} <span class="chip-qty">· reste ${esc(item.quantity ?? 0)}</span>
                     </button>
                 `).join('');
             } else {
                 toggleBtn.classList.remove('has-suggestions');
+                toggleBtn.setAttribute('aria-expanded', 'false');
                 suggestionsContainer.classList.add('hidden');
                 document.getElementById('suggestionsArrow').textContent = '▼';
             }
@@ -2251,6 +1533,7 @@
             const isHidden = panel.classList.contains('hidden');
             panel.classList.toggle('hidden');
             arrow.textContent = isHidden ? '▲' : '▼';
+            document.getElementById('suggestionsToggleBtn').setAttribute('aria-expanded', String(isHidden));
         };
 
         window.addItemFromSuggestion = async function (itemName) {
@@ -2305,21 +1588,22 @@
             const coldZone = sort(items.filter(i => i.zone === 'froid'));
             const dryZone = sort(items.filter(i => i.zone === 'placard'));
 
-            document.getElementById('freshCount').textContent = coldZone.length + ' article(s)';
-            document.getElementById('secCount').textContent = dryZone.length + ' article(s)';
+            const remaining = arr => arr.filter(i => !i.purchased).length;
+            document.getElementById('freshCount').textContent = remaining(coldZone);
+            document.getElementById('secCount').textContent = remaining(dryZone);
 
             const coldContainer = document.getElementById('freshItems');
             const dryContainer = document.getElementById('secItems');
 
             coldContainer.innerHTML = coldZone.length === 0
-                ? '<p class="empty-state">Aucun article</p>'
-                : coldZone.map(item => createItemHTML(item, 'cold')).join('');
+                ? '<p class="empty-state">Rien à prendre au rayon frais.</p>'
+                : coldZone.map(createItemHTML).join('');
 
             dryContainer.innerHTML = dryZone.length === 0
-                ? '<p class="empty-state">Aucun article</p>'
-                : dryZone.map(item => createItemHTML(item, 'dry')).join('');
+                ? '<p class="empty-state">Rien à prendre au rayon sec.</p>'
+                : dryZone.map(createItemHTML).join('');
 
-            // Afficher/cacher le bouton "Vider achetés"
+            // Afficher/cacher le bouton "Retirer les articles achetés"
             const clearBtn = document.getElementById('clearPurchasedBtn');
             if (clearBtn) {
                 const hasPurchased = items.some(i => i.purchased);
@@ -2327,70 +1611,69 @@
             }
         }
 
-        function createItemHTML(item, type) {
-            const categoryBadge = item.category && item.category !== 'autre'
-                ? `<span class="category-badge category-${item.category}">${categoryIcons[item.category] || '📦'} ${item.category.replace('-', ' ')}</span>`
-                : '';
+        const who = (n) => n && n.startsWith('Système') ? 'Depuis le stock' : (n || '');
+        const dot = '<span aria-hidden="true">·</span>';
+
+        function createItemHTML(item) {
+            const name = esc(item.name);
+            const parts = [];
+            if (item.category && item.category !== 'autre' && categoryLabels[item.category]) {
+                parts.push(`<span class="tag"><i class="sw" style="--c: var(--cat-${item.category})"></i>${categoryLabels[item.category]}</span>`);
+            }
+            if (item.purchased) {
+                parts.push(`Pris par ${esc(item.purchasedBy)}${item.purchasedAt ? ', ' + esc(fmtDate(null, item.purchasedAt)) : ''}`);
+            } else {
+                parts.push(`${esc(who(item.addedBy))} ${dot} ${esc(fmtDate(item.timestamp, item.timestampDisplay))}`);
+            }
+            if (item.fromRecipe) parts.push(`pour ${esc(item.fromRecipe)}`);
+
             return `
-                <div class="item item-${type} ${item.purchased ? 'item-purchased' : ''}">
-                    <div class="item-content">
-                        <div class="checkbox ${item.purchased ? 'checkbox-checked' : ''}" onclick="togglePurchased('${item.id}')"></div>
-                        <div class="item-details">
-                            <p class="item-name ${item.purchased ? 'item-name-purchased' : ''}">
-                                ${item.name}
-                                ${item.fromRecipe ? `<span class="recipe-badge">🍳 ${item.fromRecipe}</span>` : ''}
-                                ${categoryBadge}
-                            </p>
-                            <p class="item-meta">Ajouté par ${item.addedBy} • ${item.timestampDisplay}</p>
-                            ${item.purchased ? `<p class="purchased-info">✓ Acheté par ${item.purchasedBy} le ${item.purchasedAt}</p>` : ''}
-                        </div>
+                <div class="row ${item.purchased ? 'is-done' : ''}">
+                    <button class="check" role="checkbox" aria-checked="${item.purchased ? 'true' : 'false'}" aria-label="${name}" onclick="togglePurchased('${item.id}')"></button>
+                    <div class="row-body">
+                        <p class="row-name">${name}</p>
+                        <p class="row-meta">${parts.join(` ${dot} `)}</p>
                     </div>
-                    <button class="btn-delete" onclick="deleteItem('${item.id}')">🗑️</button>
+                    <button class="del" aria-label="Supprimer ${name} de la liste" onclick="deleteItem('${item.id}')">×</button>
                 </div>
             `;
         }
 
         function renderRecipes() {
             const container = document.getElementById('recipesList');
+            document.getElementById('recipesCount').textContent = recipes.length;
 
             if (recipes.length === 0) {
-                container.innerHTML = '<p class="empty-state">Aucune recette planifiée</p>';
+                container.innerHTML = '<p class="empty-state">Aucune recette prévue cette semaine.</p>';
                 return;
             }
 
             container.innerHTML = recipes.map(recipe => `
-                <div class="recipe-card">
-                    <div class="recipe-header">
-                        <div>
-                            <h3 class="recipe-name">${recipe.name}</h3>
-                            <p class="recipe-meta">Ajouté par ${recipe.addedBy} • ${recipe.timestampDisplay}</p>
-                        </div>
-                        <button class="btn-delete" onclick="deleteRecipe('${recipe.id}')">🗑️</button>
-                    </div>
+                <article class="recipe">
                     <div>
-                        <p class="ingredients-label">Ingrédients :</p>
-                        <div class="ingredients-tags">
-                            ${recipe.ingredients.map(ing => `<span class="ingredient-tag">${ing}</span>`).join('')}
-                        </div>
+                        <h3 class="recipe-name">${esc(recipe.name)}</h3>
+                        <p class="recipe-meta">${esc(recipe.addedBy)} ${dot} ${esc(fmtDate(recipe.timestamp, recipe.timestampDisplay))}</p>
                     </div>
-                    <button class="btn-add-ingredients" onclick="addIngredientsToList('${recipe.id}')">
-                        🛒 Ajouter à la liste de courses
-                    </button>
-                </div>
+                    <ul class="ingredients" aria-label="Ingrédients">
+                        ${(recipe.ingredients || []).map(ing => `<li>${esc(ing)}</li>`).join('')}
+                    </ul>
+                    <div class="recipe-actions">
+                        <button class="btn-line" onclick="addIngredientsToList('${recipe.id}')">Ajouter à la liste</button>
+                        <button class="del" aria-label="Supprimer la recette ${esc(recipe.name)}" onclick="deleteRecipe('${recipe.id}')">×</button>
+                    </div>
+                </article>
             `).join('');
         }
 
         window.switchTab = function (tab) {
             activeTab = tab;
 
-            const tabs = document.querySelectorAll('.tab');
-            tabs.forEach(t => {
-                t.classList.remove('active');
-                if ((tab === 'liste' && t.textContent.includes('Liste')) ||
-                    (tab === 'recettes' && t.textContent.includes('Recettes')) ||
-                    (tab === 'inventaire' && t.textContent.includes('Inventaire'))) {
-                    t.classList.add('active');
-                }
+            const tabIds = { liste: 'tabListe', recettes: 'tabRecettes', inventaire: 'tabInventaire' };
+            document.querySelectorAll('.tab').forEach(t => {
+                const isActive = t.id === tabIds[tab];
+                t.classList.toggle('active', isActive);
+                if (isActive) t.setAttribute('aria-current', 'page');
+                else t.removeAttribute('aria-current');
             });
 
             const addItemForm = document.getElementById('addItemForm');
@@ -2427,11 +1710,12 @@
         window.filterInventory = function (zone) {
             currentInventoryFilter = zone;
 
-            // Update button states
-            document.querySelectorAll('.zone-filter-btn').forEach(btn => btn.classList.remove('active'));
-            if (zone === 'all') document.getElementById('filterAll').classList.add('active');
-            if (zone === 'frais') document.getElementById('filterFrais').classList.add('active');
-            if (zone === 'sec') document.getElementById('filterSec').classList.add('active');
+            const filterIds = { all: 'filterAll', frais: 'filterFrais', sec: 'filterSec' };
+            document.querySelectorAll('.filter').forEach(btn => {
+                const isActive = btn.id === filterIds[zone];
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            });
 
             renderInventory();
         };
@@ -2439,18 +1723,10 @@
         window.selectInventoryZone = function (zone) {
             const fraisBtn = document.getElementById('zoneFraisBtn');
             const secBtn = document.getElementById('zoneSecBtn');
-
-            if (zone === 'frais') {
-                fraisBtn.classList.add('active-fresh');
-                fraisBtn.classList.remove('active-sec');
-                secBtn.classList.remove('active-fresh');
-                secBtn.classList.remove('active-sec');
-            } else {
-                secBtn.classList.add('active-sec');
-                secBtn.classList.remove('active-fresh');
-                fraisBtn.classList.remove('active-fresh');
-                fraisBtn.classList.remove('active-sec');
-            }
+            fraisBtn.classList.toggle('active-fresh', zone === 'frais');
+            secBtn.classList.toggle('active-sec', zone !== 'frais');
+            fraisBtn.setAttribute('aria-pressed', String(zone === 'frais'));
+            secBtn.setAttribute('aria-pressed', String(zone !== 'frais'));
         };
 
         document.getElementById('newItem').addEventListener('keypress', (e) => {
