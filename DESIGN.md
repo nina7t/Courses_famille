@@ -32,7 +32,9 @@ Benz Grotesk n'est plus utilisée : elle était trop lourde pour ce style.
 | `--alerte` sur `--alerte-bg` | `#B93A26` sur `#F7E0DA` | Rupture |
 | `--warn` sur `--warn-bg` | `#855708` sur `#F4E8CF` | Stock bas |
 
-Rayons : une petite pastille ronde de couleur, toujours accompagnée de son nom.
+Ingrédients d'une recette comparés au stock : l'état s'écrit en gras et en couleur, toujours en toutes lettres. « Plus rien » en `--alerte`, « Stock bas » en `--warn`, « En stock » en `--teal` (`#2C7A6B`, 4,9:1 ; le vert `--ok` n'atteint que 3,4:1 sur un panneau et reste réservé au point de synchronisation), « Déjà sur la liste » en `--green` avec une pastille ronde menthe à la place du bouton +. « Pas dans le stock » reste en texte secondaire. Pas de case à cocher ici : dans la liste, une case cochée veut dire « pris ».
+
+Rayons : une petite pastille ronde de couleur, toujours accompagnée de son nom. Dans la liste, les articles sont groupés par rayon, dans l'ordre du magasin : la pastille et le nom servent de sous-titre au groupe, avec le nombre d'articles. Ce qui est coché descend dans « Déjà pris ». « Rayon » sous un article ouvre le menu natif du téléphone pour le ranger ailleurs ; il passe en vert (« Choisir le rayon ») quand l'app n'a pas deviné.
 
 ## Formes
 

@@ -618,13 +618,47 @@
             color: var(--ink-2);
         }
 
-        .tag {
-            display: inline-flex;
+        /* Rayon : sous-titre d'un groupe d'articles */
+        .rayon {
+            display: flex;
             align-items: center;
-            gap: 0.375rem;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem 0.125rem;
+            font-size: 0.875rem;
+            font-weight: 600;
         }
 
-        .tag .sw { width: 0.5rem; height: 0.5rem; }
+        .rayon-n {
+            font-weight: 500;
+            color: var(--ink-2);
+        }
+
+        /* Changer de rayon : le menu natif du téléphone, posé sur le texte */
+        .pick {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.125rem;
+            border-radius: 0.5rem;
+        }
+
+        .pick .ic { width: 0.875rem; height: 0.875rem; }
+        .pick:hover { color: var(--ink); }
+        .pick--todo { color: var(--teal); font-weight: 600; }
+
+        .pick select {
+            position: absolute;
+            inset: -0.75rem -0.5rem;
+            width: calc(100% + 1rem);
+            font-size: 1rem;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .pick:has(:focus-visible) {
+            outline: 3px solid var(--teal);
+            outline-offset: 2px;
+        }
 
         .is-done .row-name {
             text-decoration: line-through;
@@ -769,15 +803,38 @@
             color: var(--ink-2);
         }
 
-        .ingredients {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.375rem;
-            padding-right: 0.5rem;
+        /* Ingrédients comparés au stock */
+        .ing-list { list-style: none; }
+
+        .row--ing {
+            min-height: 3.5rem;
+            padding: 0.25rem 0;
         }
 
+        .row--ing + .row--ing { background-size: 100% 1px; }
+
+        .st { font-weight: 600; }
+        .st--out { color: var(--alerte); }
+        .st--low { color: var(--warn); }
+        .st--ok { color: var(--teal); }
+        .st--list { color: var(--green); }
+
+        .ing-done {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--mint);
+            color: var(--green);
+        }
+
+        .ing-done .ic { width: 1.125rem; height: 1.125rem; }
+
         .recipe .btn-primary { justify-self: start; }
+        .btn-primary[aria-disabled="true"],
+        .qty-btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
 
         /* ---------- Barre d'onglets flottante ---------- */
 
@@ -918,11 +975,11 @@
                         <button type="button" class="cat active" data-category="autre" aria-pressed="true" onclick="selectCategory('autre')"><i class="sw" style="--c: var(--cat-autre)"></i>Autre</button>
                         <button type="button" class="cat" data-category="fruits-legumes" aria-pressed="false" onclick="selectCategory('fruits-legumes')"><i class="sw" style="--c: var(--cat-fruits-legumes)"></i>Fruits &amp; légumes</button>
                         <button type="button" class="cat" data-category="viandes-poissons" aria-pressed="false" onclick="selectCategory('viandes-poissons')"><i class="sw" style="--c: var(--cat-viandes-poissons)"></i>Viande &amp; poisson</button>
-                        <button type="button" class="cat" data-category="produits-laitiers" aria-pressed="false" onclick="selectCategory('produits-laitiers')"><i class="sw" style="--c: var(--cat-produits-laitiers)"></i>Crèmerie</button>
-                        <button type="button" class="cat" data-category="boulangerie" aria-pressed="false" onclick="selectCategory('boulangerie')"><i class="sw" style="--c: var(--cat-boulangerie)"></i>Boulangerie</button>
-                        <button type="button" class="cat" data-category="boissons" aria-pressed="false" onclick="selectCategory('boissons')"><i class="sw" style="--c: var(--cat-boissons)"></i>Boissons</button>
-                        <button type="button" class="cat" data-category="epicerie" aria-pressed="false" onclick="selectCategory('epicerie')"><i class="sw" style="--c: var(--cat-epicerie)"></i>Épicerie</button>
+                        <button type="button" class="cat" data-category="produits-laitiers" aria-pressed="false" onclick="selectCategory('produits-laitiers')"><i class="sw" style="--c: var(--cat-produits-laitiers)"></i>Crèmerie &amp; traiteur</button>
                         <button type="button" class="cat" data-category="surgeles" aria-pressed="false" onclick="selectCategory('surgeles')"><i class="sw" style="--c: var(--cat-surgeles)"></i>Surgelés</button>
+                        <button type="button" class="cat" data-category="boulangerie" aria-pressed="false" onclick="selectCategory('boulangerie')"><i class="sw" style="--c: var(--cat-boulangerie)"></i>Boulangerie</button>
+                        <button type="button" class="cat" data-category="epicerie" aria-pressed="false" onclick="selectCategory('epicerie')"><i class="sw" style="--c: var(--cat-epicerie)"></i>Épicerie</button>
+                        <button type="button" class="cat" data-category="boissons" aria-pressed="false" onclick="selectCategory('boissons')"><i class="sw" style="--c: var(--cat-boissons)"></i>Boissons</button>
                         <button type="button" class="cat" data-category="hygiene-maison" aria-pressed="false" onclick="selectCategory('hygiene-maison')"><i class="sw" style="--c: var(--cat-hygiene-maison)"></i>Maison</button>
                     </div>
                 </div>
@@ -950,7 +1007,7 @@
                 <!-- Stock -->
                 <div id="addInventoryForm" class="stack hidden">
                     <div class="summary">
-                        <p class="summary-label">Stock maison</p>
+                        <p class="summary-label" id="stockLabel">Stock maison</p>
                         <p class="summary-value"><span id="inventoryCount">0</span><span class="summary-unit" id="inventoryUnit2">article</span></p>
                         <p class="summary-caption" id="stockCaption">&nbsp;</p>
                         <div class="seg" style="--n: 3" role="group" aria-label="Filtrer par zone">
@@ -1082,34 +1139,103 @@
         // Variables globales
         let items = [];
         let recipes = [];
+        let recipesLoaded = false;
         let inventory = [];
         let userName = 'Moi';
         let activeTab = 'liste';
         let selectedCategory = 'autre';
 
-        // Catégories avec leurs mots-clés pour détection automatique
-        const categoryKeywords = {
-            'fruits-legumes': ['pomme', 'banane', 'orange', 'fraise', 'raisin', 'tomate', 'salade', 'légume', 'carotte', 'oignon', 'patate', 'poireau', 'brocoli', 'poivron', 'concombre', 'aubergine', 'courgette', 'fruits', 'abricot', 'pêche', 'prune', 'cerise', 'melon', 'pastèque', 'kiwi', 'citron', 'mandarine', 'noix', 'amande', 'noisette'],
-            'viandes-poissons': ['viande', 'poulet', 'boeuf', 'porc', 'agneau', 'poisson', 'saumon', 'thon', 'cabillaud', 'merlan', 'jambon', 'saucisse', 'steak', 'côtelette', 'escalope', 'dinde', 'veau', 'lapin', 'crevette', 'moule', 'huître', 'crabe', 'langoustine', 'sardine', 'anchois', 'hareng'],
-            'produits-laitiers': ['lait', 'fromage', 'beurre', 'yaourt', 'crème', 'oeuf', 'oeufs', 'yaourt', 'fromage blanc', 'petit suisse', 'mascarpone', 'mozzarella', 'comté', 'gruyère', 'emmental', 'roquefort', 'chèvre', 'bleu', 'saint-nectaire', 'tomme', 'ricotta', 'feta'],
-            'boulangerie': ['pain', 'baguette', 'croissant', 'pain au chocolat', 'éclair', 'tarte', 'brioche', 'biscotte', 'pain de mie', 'galette', 'crêpe', 'gâteau', 'madeleine', 'cookie', 'muffin', 'cake', 'pain aux raisins'],
-            'boissons': ['eau', 'jus', 'soda', 'café', 'thé', 'vin', 'bière', 'sirop', 'lait', 'chocolate', 'smoothie', 'limonade', 'cola', 'citronnade', 'tonic', 'schweppes', 'cappuccino', 'expresso'],
-            'epicerie': ['pâtes', 'riz', 'farine', 'sucre', 'sel', 'huile', 'vinaigre', 'sauce', 'conserve', 'thon', 'sardine', 'haricot', 'lentille', 'pois', 'épicerie', 'épice', 'bouillon', 'cube', 'poudre', 'chocolate', 'céréale', 'muesli', 'flocon', 'poudre', 'levure'],
-            'surgeles': ['surgelé', 'glace', 'pizza', 'poisson surgelé', 'legume surgelé', 'frites', 'chips', 'stick', 'bâtonnet', 'barre glacée', 'sorbet'],
-            'hygiene-maison': ['savon', 'shampooing', 'dentifrice', 'brosse à dents', 'papier', 'toinette', 'lessive', 'adoucissant', 'nettoyant', 'désinfectant', 'spray', 'éponge', 'sac poubelle', 'rouleau', 'coton', 'compresse', 'bandage', 'doliprane', 'médicament']
+        // Rayons dans l'ordre du magasin (le surgelé en dernier du frais). cold : panneau « Frais », sinon « Sec ».
+        // words : noms ou expressions, au singulier. L'expression la plus longue gagne, puis le premier mot du nom :
+        // « jus de pomme » → Boissons, « tarte aux pommes » → Boulangerie, « crème solaire » → Maison.
+        const rayons = {
+            'fruits-legumes': {
+                label: 'Fruits & légumes', cold: true,
+                words: 'fruit, légume, pomme, poire, banane, orange, clémentine, mandarine, citron, pamplemousse, pomelo, kiwi, ananas, mangue, papaye, grenade, litchi, kaki, figue, fraise, framboise, myrtille, mûre, groseille, cassis, cerise, abricot, pêche, nectarine, brugnon, prune, mirabelle, quetsche, raisin, melon, pastèque, rhubarbe, châtaigne, noix de coco, fruit de la passion, tomate, salade, laitue, mâche, roquette, batavia, frisée, romaine, iceberg, endive, épinard, blette, cresson, mesclun, carotte, navet, panais, radis, betterave, céleri, fenouil, patate, topinambour, oignon, échalote, ail, poireau, chou, brocoli, romanesco, courgette, aubergine, poivron, piment, concombre, avocat, artichaut, asperge, champignon, pleurote, girolle, cèpe, morille, courge, potiron, potimarron, butternut, citrouille, haricot vert, haricot beurre, fève, maïs frais, petit pois frais, soja frais, pousse de soja, pousse, gingembre, persil, basilic, coriandre, ciboulette, menthe, aneth, thym, romarin, estragon, cerfeuil, citronnelle, crudité'
+            },
+            'viandes-poissons': {
+                label: 'Viande & poisson', cold: true,
+                words: 'viande, boucherie, boeuf, veau, porc, agneau, mouton, cheval, poulet, poule, dinde, canard, pintade, lapin, caille, chapon, volaille, gibier, steak, bifteck, entrecôte, faux filet, bavette, rumsteck, onglet, paleron, filet mignon, tournedos, rôti, gigot, côte, côtelette, travers, échine, palette, escalope, aiguillette, blanc de poulet, blanc de dinde, cuisse, pilon, magret, jarret, haché, pot au feu, bourguignon, blanquette, brochette, paupiette, nugget, cordon bleu, foie, rognon, tripe, gésier, charcuterie, jambon, lardon, lard, bacon, poitrine, saucisse, saucisson, chipolata, merguez, knack, cervelas, morteau, montbéliard, chorizo, salami, rosette, coppa, pancetta, bresaola, mortadelle, viande des grisons, terrine, rillette, mousse de foie, mousse de canard, boudin, andouille, andouillette, poisson, saumon, cabillaud, colin, lieu, merlan, merlu, églefin, haddock, dorade, daurade, bar, truite, sole, lotte, raie, carpe, hareng, maquereau, thon frais, steak de thon, pavé de thon, sardine fraîche, crevette, gambas, langoustine, homard, crabe, moule, huître, coquille, saint jacques, bulot, calamar, encornet, poulpe, seiche, fruit de mer, surimi, oeuf de saumon, oeuf de lompe'
+            },
+            'produits-laitiers': {
+                label: 'Crèmerie & traiteur', cold: true,
+                words: 'lait, beurre, margarine, crème, oeuf, yaourt, yogourt, skyr, kéfir, faisselle, petit suisse, danette, danonino, flan, mousse, liégeois, riz au lait, semoule au lait, île flottante, tiramisu, fromage, comté, gruyère, emmental, mont d\'or, vacherin, morbier, cancoillotte, metton, raclette, reblochon, cantal, tomme, saint nectaire, camembert, brie, coulommiers, munster, maroilles, époisses, roquefort, bleu, fourme, gorgonzola, chèvre, brebis, feta, mozzarella, burrata, ricotta, mascarpone, parmesan, grana, pecorino, cheddar, gouda, mimolette, edam, halloumi, kiri, boursin, babybel, philadelphia, saint moret, st moret, vache qui rit, caprice des dieux, chaussée aux moines, carré frais, fondue, pâte à pizza, pâte feuilletée, pâte brisée, pâte sablée, pâte à tarte, pâte fraîche, feuille de brick, gnocchi, ravioli, ravioles, tortellini, pizza fraîche, quiche, houmous, tzatziki, tarama, guacamole, taboulé, piémontaise, carotte râpée, céleri rémoulade, sandwich, croque monsieur, nem, samoussa, tofu, tempeh, steak végétal, steak de soja, pané végétal, galette végétale'
+            },
+            'surgeles': {
+                label: 'Surgelés', cold: true,
+                words: 'picard, glace, crème glacée, sorbet, esquimau, magnum, bâtonnet glacé, glaçon, bûche glacée, pizza, frite, potatoes, pomme noisette, pomme dauphine, pomme duchesse, rosti, poisson pané'
+            },
+            'boulangerie': {
+                label: 'Boulangerie', cold: false,
+                words: 'pain, baguette, ficelle, croissant, viennoiserie, chausson, brioche, chouquette, éclair, tarte, tartelette, pâtisserie, millefeuille, gâteau d\'anniversaire, bûche, galette, galette des rois, crêpe, gaufre, pancake, muffin, donut, beignet, cake, bagel, bun, burger, naan, pita, focaccia, fougasse, kouglof'
+            },
+            'epicerie': {
+                label: 'Épicerie', cold: false,
+                words: 'pâte, spaghetti, macaroni, coquillette, penne, fusilli, tagliatelle, farfalle, lasagne, cannelloni, vermicelle, nouille, ramen, riz, semoule, couscous, boulgour, quinoa, blé, ebly, polenta, sarrasin, avoine, lentille, pois chiche, pois cassé, petit pois, haricot, flageolet, fève sèche, légume sec, dahl, paella, risotto, purée, mousline, soupe, velouté, bouillon, cube, farine, fécule, maïzena, levure, bicarbonate, chapelure, croûton, sucre, sucre glace, édulcorant, sel, poivre, épice, curry, paprika, cumin, curcuma, cannelle, muscade, herbe de provence, laurier, origan, vanille, huile, vinaigre, balsamique, moutarde, mayonnaise, ketchup, sauce, pesto, bolognaise, concentré, coulis, tomate pelée, tomate concassée, tomate séchée, concentré de tomate, pulpe, cornichon, câpre, olive, tapenade, oignon frit, maïs, coeur de palmier, thon, sardine, anchois, maquereau à la moutarde, cassoulet, choucroute, quenelle, lait de coco, crème de coco, lait concentré, crème de soja, crème de marron, noix de coco râpée, jus de citron, chips, apéritif, apéro, cacahuète, pistache, noix, noix de cajou, noix de pécan, noisette, amande, graine, pignon, fruit sec, raisin sec, abricot sec, figue sèche, tomate cerise séchée, datte, pruneau, céréale, muesli, granola, flocon, corn flakes, biscuit, petit beurre, gâteau, goûter, cookie, madeleine, biscotte, cracotte, craquotte, tartine, pain grillé, pain d\'épice, pain azyme, galette de riz, galette de maïs, cracker, tuc, spéculoos, oreo, prince, bn, confiture, miel, pâte à tartiner, nutella, beurre de cacahuète, beurre de cacao, sirop d\'érable, sirop d\'agave, compote, pompote, chocolat, oeuf en chocolat, oeuf de pâques, cacao, nesquik, banania, poulain, ricoré, café, expresso, dosette, capsule, thé, tisane, infusion, verveine, camomille, bonbon, chewing gum, caramel, réglisse, marshmallow, tortilla, wrap, fajita, taco, galette de blé, gélatine, agar'
+            },
+            'boissons': {
+                label: 'Boissons', cold: false,
+                words: 'eau, jus, sirop, soda, coca, cola, pepsi, fanta, sprite, orangina, oasis, limonade, citronnade, schweppes, tonic, perrier, badoit, evian, volvic, cristaline, contrex, hépar, vichy, san pellegrino, ice tea, thé glacé, smoothie, bière, panaché, vin, cidre, champagne, crémant, prosecco, mousseux, rhum, vodka, whisky, gin, pastis, ricard, martini, porto, aperol, liqueur, kombucha, red bull, boisson'
+            },
+            'hygiene-maison': {
+                label: 'Maison', cold: false,
+                words: 'savon, gel douche, gel hydroalcoolique, shampooing, shampoing, après shampooing, démêlant, laque, dentifrice, brosse, brosse à dent, bain de bouche, fil dentaire, déodorant, rasoir, mousse à raser, crème à raser, crème solaire, crème main, crème hydratante, crème visage, crème de jour, crème de nuit, lait corporel, lait solaire, lait de toilette, lait infantile, lait bébé, eau micellaire, eau de toilette, eau de javel, eau oxygénée, eau déminéralisée, démaquillant, parfum, maquillage, vernis, coton, coton tige, serviette, serviette hygiénique, tampon, protège slip, préservatif, couche, lingette, liniment, papier, papier toilette, pq, sopalin, essuie tout, mouchoir, kleenex, papier aluminium, alu, aluminium, film alimentaire, film étirable, sac, sac poubelle, sac congélation, poubelle, lessive, adoucissant, assouplissant, détachant, javel, vinaigre ménager, nettoyant, désinfectant, dégraissant, détartrant, déboucheur, anticalcaire, produit vaisselle, liquide vaisselle, liquide de rinçage, tablette lave vaisselle, pastille lave vaisselle, sel lave vaisselle, vaisselle, spray, éponge, balai, serpillière, chiffon, gant, rouleau, pile, ampoule, bougie, allumette, briquet, filtre à café, moule à gâteau, moule à tarte, pansement, compresse, bandage, doliprane, paracétamol, ibuprofène, médicament, sirop toux, pastille, thermomètre, vitamine, croquette, litière, pâtée, terrine chat, terrine chien, nourriture chat, nourriture chien, chat, chien'
+            },
+            'autre': { label: 'Autre', cold: false, words: '' }
         };
 
-        const categoryLabels = {
-            'fruits-legumes': 'Fruits & légumes',
-            'viandes-poissons': 'Viande & poisson',
-            'produits-laitiers': 'Crèmerie',
-            'boulangerie': 'Boulangerie',
-            'boissons': 'Boissons',
-            'epicerie': 'Épicerie',
-            'surgeles': 'Surgelés',
-            'hygiene-maison': 'Maison',
-            'autre': 'Autre'
-        };
+        const zoneOf = (rayon) => (rayons[rayon].cold ? 'froid' : 'placard');
+
+        // Rayon deviné d'après le nom
+        let rayonIndex = null;
+        function guessRayon(name) {
+            // Sans accents, « pâté » et « pâtes » se confondent : on tranche avant
+            const words = nameWords(String(name || '').normalize('NFC').replace(/pâté(?!e)/gi, 'terrine'));
+            if (words.some(w => /^(surgel|congele)/.test(w))) return 'surgeles';
+            if (words.includes('conserve')) return 'epicerie';
+
+            rayonIndex ??= Object.entries(rayons).flatMap(([rayon, { words: list }]) =>
+                list.split(',').map(nameWords).filter(p => p.length).map(phrase => [rayon, phrase]));
+
+            let best = 'autre';
+            let bestScore = 0;
+            for (const [rayon, phrase] of rayonIndex) {
+                const at = phrase.map(w => words.indexOf(w));
+                if (at.includes(-1)) continue;
+                const score = phrase.length * 100 - Math.min(...at);
+                if (score > bestScore) {
+                    best = rayon;
+                    bestScore = score;
+                }
+            }
+            return best;
+        }
+
+        // Rayons corrigés à la main, retenus sur ce téléphone : { "pain mie": "boulangerie" }
+        const rayonKey = (name) => nameWords(name).join(' ') || String(name || '').trim().toLowerCase();
+        let learnedRayons = new Map();
+        try {
+            learnedRayons = new Map(Object.entries(JSON.parse(localStorage.getItem('rayons-appris')) || {}));
+        } catch { /* stockage indisponible : on se passe de mémoire */ }
+
+        function learnRayon(name, rayon) {
+            learnedRayons.set(rayonKey(name), rayon);
+            try {
+                localStorage.setItem('rayons-appris', JSON.stringify(Object.fromEntries(learnedRayons)));
+            } catch { /* idem */ }
+        }
+
+        // Rayon d'un article : le sien, sinon une correction retenue, sinon celui du même article en stock, sinon deviné
+        const knownRayon = (rayon) => (rayon !== 'autre' && Object.hasOwn(rayons, rayon ?? '') ? rayon : null);
+        function rayonOf(item) {
+            const own = knownRayon(item.category);
+            if (own) return own;
+            const key = rayonKey(item.name);
+            const learned = learnedRayons.get(key);
+            if (learned && Object.hasOwn(rayons, learned)) return learned;
+            const inStock = inventory.find(i => knownRayon(i.category) && rayonKey(i.name) === key);
+            return inStock ? inStock.category : guessRayon(item.name);
+        }
 
         // Échappe le texte saisi avant de l'insérer dans le HTML
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1130,29 +1256,31 @@
             el.textContent = label;
         }
 
-        // Fonction pour détecter automatiquement la catégorie
-        function detectCategory(itemName) {
-            const lowerName = itemName.toLowerCase();
-            for (const [category, keywords] of Object.entries(categoryKeywords)) {
-                if (keywords.some(keyword => lowerName.includes(keyword))) {
-                    return category;
-                }
-            }
-            return 'autre';
-        }
+        // Rayon du formulaire : deviné pendant la saisie, jusqu'à ce qu'on en touche un soi-même
+        let rayonTouched = false;
 
-        // Fonction pour sélectionner une catégorie
-        window.selectCategory = function (category) {
+        function showCategory(category) {
             selectedCategory = category;
-            document.querySelectorAll('.cat').forEach(btn => {
+            const bar = document.getElementById('categorySelector');
+            bar.querySelectorAll('.cat').forEach(btn => {
                 const isActive = btn.dataset.category === category;
                 btn.classList.toggle('active', isActive);
                 btn.setAttribute('aria-pressed', String(isActive));
+                // Sur téléphone, la rangée défile : amener le rayon choisi à l'écran
+                if (isActive) bar.scrollTo({ left: btn.offsetLeft - bar.offsetLeft - 16 });
             });
+        }
+
+        window.selectCategory = function (category) {
+            rayonTouched = true;
+            showCategory(category);
         };
 
-        const coldItems = ['lait', 'beurre', 'fromage', 'yaourt', 'crème', 'viande', 'poisson', 'jambon', 'saumon', 'poulet', 'boeuf', 'porc', 'légumes frais', 'salade', 'tomate', 'concombre', 'carotte', 'fruits frais', 'pomme', 'orange', 'banane', 'raisin', 'fraise'];
-        const dryItems = ['oeufs', 'oeuf', 'pâtes', 'riz', 'farine', 'sucre', 'sel', 'poivre', 'huile', 'vinaigre', 'conserve', 'thon', 'céréales', 'pain', 'biscuit', 'chocolat', 'café', 'thé', 'sauce', 'épices', 'miel', 'confiture'];
+        function autoCategory() {
+            if (rayonTouched) return;
+            const name = document.getElementById('newItem').value.trim();
+            showCategory(name ? rayonOf({ name }) : 'autre');
+        }
 
         // Écouter les changements en temps réel avec Firestore
         const itemsQuery = query(collection(db, 'grocery-items'), orderBy('timestamp', 'desc'));
@@ -1166,6 +1294,7 @@
             });
             console.log('📦 Articles mis à jour:', items.length);
             renderItems();
+            renderRecipes();
             updateSuggestions();
             setSync('ok', 'Synchronisé');
         }, (error) => {
@@ -1179,6 +1308,7 @@
                 recipes.push({ id: doc.id, ...doc.data() });
             });
             console.log('🍳 Recettes mises à jour:', recipes.length);
+            recipesLoaded = true;
             renderRecipes();
         }, (error) => {
             console.error('❌ Erreur connexion recettes:', error);
@@ -1193,6 +1323,8 @@
 
             // Un stock vide est un état normal : ne rien réimporter ici
             renderInventory();
+            if (items.length) renderItems();
+            renderRecipes();
         }, (error) => {
             console.error('❌ Erreur connexion inventaire:', error);
         });
@@ -1222,12 +1354,7 @@
         }
         window.showToast = showToast;
 
-        function determineZone(itemName) {
-            const lowerName = itemName.toLowerCase();
-            if (coldItems.some(cold => lowerName.includes(cold))) return 'froid';
-            if (dryItems.some(dry => lowerName.includes(dry))) return 'placard';
-            return 'placard';
-        }
+        const determineZone = (name) => zoneOf(rayonOf({ name }));
 
         window.addItem = async function () {
             const input = document.getElementById('newItem');
@@ -1246,9 +1373,12 @@
                 showToast(`Déjà en stock : ${inventoryItem.quantity} ${inventoryItem.unit || ''} de « ${itemName} »`);
             }
 
+            autoCategory();
+            if (rayonTouched && selectedCategory !== rayonOf({ name: itemName })) learnRayon(itemName, selectedCategory);
+
             const item = {
                 name: itemName,
-                zone: determineZone(itemName),
+                zone: zoneOf(selectedCategory),
                 category: selectedCategory,
                 addedBy: userName,
                 timestamp: new Date(),
@@ -1261,7 +1391,9 @@
             try {
                 await addDoc(collection(db, 'grocery-items'), item);
                 input.value = '';
-                showToast(`« ${itemName} » ajouté à la liste`);
+                rayonTouched = false;
+                autoCategory();
+                showToast(`« ${itemName} » ajouté : ${rayons[item.category].label}`);
             } catch (error) {
                 console.error('❌ Erreur ajout:', error.message);
                 showToast('Erreur : ' + error.message);
@@ -1338,10 +1470,9 @@
         async function addToInventoryFromPurchase(item) {
             console.log('📥 Ajout au stock:', item.name);
 
-            // Vérifier si l'article existe déjà dans l'inventaire
-            const existingItem = inventory.find(i =>
-                i.name.toLowerCase() === item.name.toLowerCase()
-            );
+            // L'article du stock lié depuis une recette, sinon celui qui porte le même nom
+            const existingItem = (item.stockId && inventory.find(i => i.id === item.stockId))
+                || inventory.find(i => i.name.toLowerCase() === item.name.toLowerCase());
 
             if (existingItem) {
                 // Augmenter la quantité
@@ -1349,7 +1480,7 @@
                 await updateDoc(doc(db, 'inventory-items', existingItem.id), {
                     quantity: newQty
                 });
-                showToast(`« ${item.name} » : stock passé à ${newQty}`);
+                showToast(`« ${existingItem.name} » : stock passé à ${newQty}`);
             } else {
                 // Créer un nouvel article dans l'inventaire
                 await addDoc(collection(db, 'inventory-items'), {
@@ -1357,8 +1488,8 @@
                     quantity: 1,
                     threshold: 1,
                     unit: 'pcs',
-                    zone: item.zone || determineZone(item.name),
-                    category: item.category || detectCategory(item.name),
+                    zone: zoneOf(rayonOf(item)),
+                    category: rayonOf(item),
                     timestamp: new Date()
                 });
                 showToast(`« ${item.name} » ajouté au stock`);
@@ -1416,7 +1547,7 @@
                 quantity: quantity,
                 threshold: threshold,
                 unit: unit,
-                zone: determineZone(itemName),
+                zone: inventoryZone, // le choix Frais / Sec du formulaire
                 timestamp: new Date()
             };
 
@@ -1429,6 +1560,8 @@
                 quantityInput.value = '1';
                 thresholdInput.value = '1';
                 unitSelect.value = 'pcs';
+                zoneTouched = false;
+                autoInventoryZone();
 
                 showToast(`« ${itemName} » ajouté au stock`);
             } catch (error) {
@@ -1467,26 +1600,24 @@
 
         function renderInventory() {
             const container = document.getElementById('inventoryList');
-            document.getElementById('inventoryCount').textContent = inventory.length;
-            document.getElementById('inventoryUnit2').textContent = plural(inventory.length, 'article', 'articles');
 
-            const vital = inventory.filter(i => !isNonVital(i.name));
+            // Le filtre (Tout, Frais, Sec) s'applique aussi à la carte du haut : avec le tag du frigo, on ne compte que le frigo
+            const filterZone = { frais: 'froid', sec: 'placard' }[currentInventoryFilter];
+            const filteredInventory = filterZone ? inventory.filter(item => item.zone === filterZone) : inventory;
+            document.getElementById('stockLabel').textContent =
+                { frais: 'Stock frais', sec: 'Stock sec' }[currentInventoryFilter] || 'Stock maison';
+            document.getElementById('inventoryCount').textContent = filteredInventory.length;
+            document.getElementById('inventoryUnit2').textContent = plural(filteredInventory.length, 'article', 'articles');
+
+            const vital = filteredInventory.filter(i => !isNonVital(i.name));
             const nEmpty = vital.filter(i => i.quantity === 0).length;
             const nLow = vital.filter(i => i.quantity > 0 && i.quantity <= i.threshold).length;
-            document.getElementById('stockCaption').textContent = inventory.length === 0
+            document.getElementById('stockCaption').textContent = filteredInventory.length === 0
                 ? 'Rien en stock'
                 : (nEmpty || nLow)
                     ? `${nEmpty} en rupture · ${nLow} ${plural(nLow, 'bientôt épuisé', 'bientôt épuisés')}`
                     : 'Tout est en stock';
             updateSuggestions();
-
-            // Apply filter
-            let filteredInventory = inventory.filter(item => {
-                if (currentInventoryFilter === 'all') return true;
-                if (currentInventoryFilter === 'frais') return item.zone === 'froid';
-                if (currentInventoryFilter === 'sec') return item.zone === 'placard';
-                return true;
-            });
 
             if (filteredInventory.length === 0) {
                 container.innerHTML = '<p class="empty-state">Aucun article en stock</p>';
@@ -1601,37 +1732,140 @@
             }
         };
 
-        window.addIngredientsToList = async function (recipeId) {
-            const recipe = recipes.find(r => r.id === recipeId);
-            if (!recipe) return;
+        // ---------- Recette comparée au stock ----------
 
-            for (const ingredient of recipe.ingredients) {
-                const item = {
-                    name: ingredient,
-                    zone: determineZone(ingredient),
-                    addedBy: userName,
-                    timestamp: new Date(),
-                    timestampDisplay: new Date().toLocaleString('fr-FR'),
-                    purchased: false,
-                    purchasedBy: null,
-                    purchasedAt: null,
-                    fromRecipe: recipe.name
-                };
+        // Mots utiles d'un nom : sans accents, sans petits mots ni quantités, au singulier
+        const stopWords = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'au', 'aux', 'en', 'a', 'et', 'un', 'une', 'g', 'kg', 'ml', 'cl']);
+        function nameWords(name) {
+            return String(name || '').toLowerCase()
+                .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .split(/[^a-z0-9]+/)
+                .filter(w => w && !stopWords.has(w) && !/^\d/.test(w))
+                .map(w => (w.length > 3 ? w.replace(/[sx]$/, '') : w));
+        }
 
-                try {
-                    await addDoc(collection(db, 'grocery-items'), item);
-                } catch (error) {
-                    console.error('❌ Erreur:', error);
-                }
-            }
+        // 3 : même nom · 2 : l'ingrédient est dans le nom du stock (« jambon » → « Jambon blanc »)
+        // 1 : le nom du stock est dans l'ingrédient (« fromage râpé » → « Fromage ») · 0 : aucun rapport
+        function matchScore(a, b) {
+            if (!a.length || !b.length) return 0;
+            if (a.join(' ') === b.join(' ')) return 3;
+            if (a.every(w => b.includes(w))) return 2;
+            if (b.every(w => a.includes(w))) return 1;
+            return 0;
+        }
 
-            switchTab('liste');
+        // 0 : plus rien · 1 : stock bas · 2 : en stock
+        const stockLevel = (inv) => {
+            const q = inv.quantity || 0;
+            return q === 0 ? 0 : q <= inv.threshold ? 1 : 2;
         };
 
+        // État d'un ingrédient : list (déjà sur la liste), out, low, ok, ou unknown (pas dans le stock)
+        function ingredientStatus(name) {
+            const words = nameWords(name);
+            let inv = null;
+            let best = 0;
+            let bestLength = Infinity;
+            for (const candidate of inventory) {
+                const candidateWords = nameWords(candidate.name);
+                const score = matchScore(words, candidateWords);
+                if (!score) continue;
+                // À score égal : le nom le plus proche (« pâtes » → « Pâtes (fond) » plutôt que « Pâte à tartiner noisette »),
+                // puis l'article le mieux fourni
+                const better = score > best
+                    || (score === best && candidateWords.length < bestLength)
+                    || (score === best && candidateWords.length === bestLength && stockLevel(candidate) > stockLevel(inv));
+                if (better) {
+                    inv = candidate;
+                    best = score;
+                    bestLength = candidateWords.length;
+                }
+            }
+            if (items.some(i => !i.purchased && matchScore(words, nameWords(i.name)) > 0)) return { state: 'list', inv };
+            if (!inv) return { state: 'unknown', inv: null };
+            return { state: ['out', 'low', 'ok'][stockLevel(inv)], inv };
+        }
+
+        async function addFromRecipe(recipe, indexes, btn) {
+            const names = indexes.map(i => recipe.ingredients[i]).filter(Boolean);
+            if (names.length === 0) return;
+            // aria-disabled plutôt que disabled : le bouton garde le focus clavier, et un double appui n'ajoute rien de plus
+            if (btn) {
+                if (btn.getAttribute('aria-disabled') === 'true') return;
+                btn.setAttribute('aria-disabled', 'true');
+            }
+            try {
+                await Promise.all(names.map(name => {
+                    const { inv } = ingredientStatus(name);
+                    const item = {
+                        name,
+                        zone: inv?.zone || determineZone(name),
+                        addedBy: userName,
+                        timestamp: new Date(),
+                        timestampDisplay: new Date().toLocaleString('fr-FR'),
+                        purchased: false,
+                        purchasedBy: null,
+                        purchasedAt: null,
+                        fromRecipe: recipe.name
+                    };
+                    // Lien vers l'article du stock : l'achat fera +1 sur la bonne ligne
+                    if (inv) item.stockId = inv.id;
+                    return addDoc(collection(db, 'grocery-items'), item);
+                }));
+                showToast(names.length === 1
+                    ? `« ${names[0]} » ajouté à la liste`
+                    : `${names.length} articles ajoutés à la liste`);
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                showToast('Erreur : ' + error.message);
+                if (btn) btn.removeAttribute('aria-disabled');
+            }
+        }
+
+        window.addIngredient = function (recipeId, index, btn) {
+            const recipe = recipes.find(r => r.id === recipeId);
+            if (recipe) addFromRecipe(recipe, [index], btn);
+        };
+
+        window.addMissingIngredients = function (recipeId, btn) {
+            const recipe = recipes.find(r => r.id === recipeId);
+            if (!recipe) return;
+            const missing = (recipe.ingredients || [])
+                .map((name, i) => [i, ingredientStatus(name).state])
+                .filter(([, state]) => state === 'out' || state === 'low')
+                .map(([i]) => i);
+            addFromRecipe(recipe, missing, btn);
+        };
+
+        // Range un article dans un autre rayon, et s'en souvient pour la prochaine fois
+        window.moveItem = async function (id, rayon) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            learnRayon(item.name, rayon);
+            try {
+                await updateDoc(doc(db, 'grocery-items', id), { category: rayon, zone: zoneOf(rayon) });
+                showToast(`« ${item.name} » rangé : ${rayons[rayon].label}`);
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                showToast('Erreur : ' + error.message);
+            }
+        };
+
+        // Contenu d'un panneau : un groupe par rayon, dans l'ordre du magasin, puis ce qui est déjà pris
+        function zoneHTML(list) {
+            const group = (title, color, rows) => rows.length === 0 ? '' : `
+                <h4 class="rayon">${color ? `<i class="sw" style="--c: var(--cat-${color})"></i>` : ''}${esc(title)} <span class="rayon-n">${rows.length}</span></h4>
+                ${rows.map(createItemHTML).join('')}`;
+            return Object.entries(rayons)
+                .map(([rayon, { label }]) => group(label, rayon, list.filter(i => !i.purchased && i.rayon === rayon)))
+                .join('') + group('Déjà pris', '', list.filter(i => i.purchased));
+        }
+
         function renderItems() {
-            const sort = arr => [...arr.filter(i => !i.purchased), ...arr.filter(i => i.purchased)];
-            const coldZone = sort(items.filter(i => i.zone === 'froid'));
-            const dryZone = sort(items.filter(i => i.zone === 'placard'));
+            const sorted = items.map(i => ({ ...i, rayon: rayonOf(i) }));
+            const coldZone = sorted.filter(i => rayons[i.rayon].cold);
+            const dryZone = sorted.filter(i => !rayons[i.rayon].cold);
 
             const remaining = arr => arr.filter(i => !i.purchased).length;
             document.getElementById('freshCount').textContent = remaining(coldZone);
@@ -1645,11 +1879,11 @@
 
             coldContainer.innerHTML = coldZone.length === 0
                 ? '<p class="empty-state">Rien à prendre au rayon frais.</p>'
-                : coldZone.map(createItemHTML).join('');
+                : zoneHTML(coldZone);
 
             dryContainer.innerHTML = dryZone.length === 0
                 ? '<p class="empty-state">Rien à prendre au rayon sec.</p>'
-                : dryZone.map(createItemHTML).join('');
+                : zoneHTML(dryZone);
 
             // Afficher/cacher le bouton "Retirer les articles achetés"
             const clearBtn = document.getElementById('clearPurchasedBtn');
@@ -1665,8 +1899,15 @@
         function createItemHTML(item) {
             const name = esc(item.name);
             const parts = [];
-            if (item.category && item.category !== 'autre' && categoryLabels[item.category]) {
-                parts.push(`<span class="tag"><i class="sw" style="--c: var(--cat-${item.category})"></i>${categoryLabels[item.category]}</span>`);
+            if (!item.purchased) {
+                const unsorted = item.rayon === 'autre';
+                parts.push(`
+                    <label class="pick ${unsorted ? 'pick--todo' : ''}">
+                        <span aria-hidden="true">${unsorted ? 'Choisir le rayon' : 'Rayon'}</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+                        <select aria-label="Rayon de ${name}" onchange="moveItem('${item.id}', this.value)">
+                            ${Object.entries(rayons).map(([r, { label }]) => `<option value="${r}" ${r === item.rayon ? 'selected' : ''}>${esc(label)}</option>`).join('')}
+                        </select>
+                    </label>`);
             }
             if (item.purchased) {
                 const by = who(item.purchasedBy);
@@ -1692,6 +1933,7 @@
         }
 
         function renderRecipes() {
+            if (!recipesLoaded) return;
             const container = document.getElementById('recipesList');
             document.getElementById('recipesCount').textContent = recipes.length;
             document.getElementById('recipesUnit').textContent = plural(recipes.length, 'recette', 'recettes');
@@ -1702,21 +1944,80 @@
                 return;
             }
 
-            container.innerHTML = recipes.map(recipe => `
-                <article class="panel recipe">
+            // Le stock ou la liste change pendant qu'on est sur l'écran : garder le focus clavier en place
+            const focused = container.contains(document.activeElement) ? document.activeElement : null;
+            const focusKey = focused && focused.dataset.k;
+            const focusRecipe = focused && focused.closest('[data-r]')?.dataset.r;
+
+            container.innerHTML = recipes.map(recipeHTML).join('');
+
+            if (focusRecipe) {
+                const target = (focusKey && container.querySelector(`[data-k="${focusKey}"]`))
+                    || container.querySelector(`[data-r="${focusRecipe}"]`);
+                if (target) target.focus();
+            }
+        }
+
+        const ingredientLabels = {
+            list: '<span class="st st--list">Déjà sur la liste</span>',
+            out: '<span class="st st--out">Plus rien</span>',
+            low: '<span class="st st--low">Stock bas</span>',
+            ok: '<span class="st st--ok">En stock</span>',
+            unknown: 'Pas dans le stock'
+        };
+
+        function recipeHTML(recipe) {
+            const id = recipe.id;
+            const list = (recipe.ingredients || []).map((name, i) => ({ name, i, ...ingredientStatus(name) }));
+            const count = (...states) => list.filter(x => states.includes(x.state)).length;
+            const missing = list.filter(x => x.state === 'out' || x.state === 'low');
+
+            // Résumé de ce qui demande une action ; « en stock » se lit dans les lignes
+            const summary = [
+                missing.length && `${missing.length} ${plural(missing.length, 'manquant', 'manquants')}`,
+                count('list') && `${count('list')} sur la liste`,
+                count('unknown') && `${count('unknown')} à vérifier`
+            ].filter(Boolean).join(' · ') || 'Tout est à la maison';
+
+            const rows = list.map(x => {
+                const name = esc(x.name);
+                const meta = [ingredientLabels[x.state]];
+                if (x.inv && x.state !== 'list') {
+                    // Nom du stock retrouvé, s'il diffère de l'ingrédient (« jambon » → « Jambon blanc »)
+                    if (nameWords(x.inv.name).join(' ') !== nameWords(x.name).join(' ')) meta.push(esc(x.inv.name));
+                    const qty = `${esc(x.inv.quantity ?? 0)} ${esc(x.inv.unit || '')}`.trim();
+                    if (x.state === 'low') meta.push(`reste ${qty}`);
+                    if (x.state === 'ok') meta.push(qty);
+                }
+                const action = x.state === 'list'
+                    ? '<span class="ing-done" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>'
+                    : `<button class="qty-btn" data-k="add:${id}:${x.i}" aria-label="Ajouter ${name} à la liste" onclick="addIngredient('${id}', ${x.i}, this)"><svg class="ic"><use href="#i-plus"/></svg></button>`;
+                return `
+                    <li class="row row--ing">
+                        <div class="row-body">
+                            <p class="row-name">${name}</p>
+                            <p class="row-meta">${meta.join(` ${dot} `)}</p>
+                        </div>
+                        ${action}
+                    </li>`;
+            }).join('');
+
+            const addLabel = missing.length === 1
+                ? `Ajouter « ${esc(missing[0].name)} »`
+                : `Ajouter les ${missing.length} manquants`;
+
+            return `
+                <article class="panel recipe" data-r="${id}" tabindex="-1" aria-labelledby="rn-${id}">
                     <div class="recipe-head">
                         <div style="flex:1; min-width:0">
-                            <h3 class="recipe-name">${esc(recipe.name)}</h3>
-                            <p class="recipe-meta">Ajoutée le ${esc(fmtDate(recipe.timestamp, recipe.timestampDisplay))}</p>
+                            <h3 class="recipe-name" id="rn-${id}">${esc(recipe.name)}</h3>
+                            <p class="recipe-meta">${summary}</p>
                         </div>
-                        <button class="icon-btn" aria-label="Supprimer la recette ${esc(recipe.name)}" onclick="deleteRecipe('${recipe.id}')"><svg class="ic"><use href="#i-x"/></svg></button>
+                        <button class="icon-btn" data-k="del:${id}" aria-label="Supprimer la recette ${esc(recipe.name)}" onclick="deleteRecipe('${id}')"><svg class="ic"><use href="#i-x"/></svg></button>
                     </div>
-                    <ul class="ingredients" aria-label="Ingrédients">
-                        ${(recipe.ingredients || []).map(ing => `<li class="pill">${esc(ing)}</li>`).join('')}
-                    </ul>
-                    <button class="btn-primary" onclick="addIngredientsToList('${recipe.id}')"><svg class="ic"><use href="#i-cart"/></svg>Ajouter à la liste</button>
-                </article>
-            `).join('');
+                    <ul class="ing-list" aria-label="Ingrédients">${rows}</ul>
+                    ${missing.length ? `<button class="btn-primary" data-k="all:${id}" onclick="addMissingIngredients('${id}', this)"><svg class="ic"><use href="#i-cart"/></svg>${addLabel}</button>` : ''}
+                </article>`;
         }
 
         window.switchTab = function (tab) {
@@ -1772,20 +2073,43 @@
             });
 
             renderInventory();
+            autoInventoryZone();
         };
 
-        window.selectInventoryZone = function (zone) {
+        // Zone du formulaire « Ajouter au stock » : celle du filtre affiché (Frais ou Sec),
+        // sinon devinée d'après le nom, jusqu'à ce qu'on choisisse soi-même avec les boutons
+        let inventoryZone = 'froid';
+        let zoneTouched = false;
+
+        function showInventoryZone(zone) {
+            inventoryZone = zone;
+            const fresh = zone === 'froid';
             const fraisBtn = document.getElementById('zoneFraisBtn');
             const secBtn = document.getElementById('zoneSecBtn');
-            fraisBtn.classList.toggle('active-fresh', zone === 'frais');
-            secBtn.classList.toggle('active-sec', zone !== 'frais');
-            fraisBtn.setAttribute('aria-pressed', String(zone === 'frais'));
-            secBtn.setAttribute('aria-pressed', String(zone !== 'frais'));
+            fraisBtn.classList.toggle('active-fresh', fresh);
+            secBtn.classList.toggle('active-sec', !fresh);
+            fraisBtn.setAttribute('aria-pressed', String(fresh));
+            secBtn.setAttribute('aria-pressed', String(!fresh));
+        }
+
+        function autoInventoryZone() {
+            if (zoneTouched) return;
+            const name = document.getElementById('newInventoryItem').value.trim();
+            if (currentInventoryFilter === 'frais') showInventoryZone('froid');
+            else if (currentInventoryFilter === 'sec') showInventoryZone('placard');
+            else if (name) showInventoryZone(determineZone(name));
+        }
+
+        window.selectInventoryZone = function (zone) {
+            zoneTouched = true;
+            showInventoryZone(zone === 'frais' ? 'froid' : 'placard');
         };
 
         document.getElementById('newItem').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') window.addItem();
         });
+
+        document.getElementById('newItem').addEventListener('input', autoCategory);
 
         document.getElementById('recipeName').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') window.addRecipe();
@@ -1799,9 +2123,26 @@
             if (e.key === 'Enter') window.addInventoryItem();
         });
 
+        document.getElementById('newInventoryItem').addEventListener('input', autoInventoryZone);
+
         document.getElementById('inventoryThreshold').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') window.addInventoryItem();
         });
+
+        // Lien direct vers une vue, pour les tags NFC :
+        // ?vue=frais (frigo), ?vue=sec (placard), ?vue=stock, ?vue=recettes, ?vue=liste
+        const views = {
+            liste: ['liste'],
+            recettes: ['recettes'],
+            stock: ['inventaire', 'all'],
+            frais: ['inventaire', 'frais'],
+            sec: ['inventaire', 'sec']
+        };
+        const view = views[(new URLSearchParams(location.search).get('vue') || '').toLowerCase()];
+        if (view) {
+            switchTab(view[0]);
+            if (view[1]) filterInventory(view[1]);
+        }
     </script>
 
 </body>
