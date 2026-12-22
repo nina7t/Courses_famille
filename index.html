@@ -1039,7 +1039,6 @@
                 <section id="inventaireTab" class="stack hidden" aria-labelledby="titleStock">
                     <div class="section-head">
                         <h2 class="section-title" id="titleStock">À la maison</h2>
-                        <button id="importBtn" class="pill-btn pill-btn--light hidden" onclick="importInitialInventory()">Importer la liste initiale</button>
                     </div>
                     <div id="inventoryList" class="panels">
                         <p class="loading">Chargement…</p>
@@ -1064,7 +1063,7 @@
     <!-- Firebase FIRESTORE (pas Realtime Database) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBpuW5lQFSfZmp-2pD09_LwkoMisY7VKd0",
@@ -1192,13 +1191,8 @@
             });
             console.log('🏠 Inventaire mis à jour:', inventory.length);
 
-            // Auto-import si inventaire vide
-            if (inventory.length === 0) {
-                console.log('📥 Inventaire vide, lancement de l\'import...');
-                importInitialInventory();
-            } else {
-                renderInventory();
-            }
+            // Un stock vide est un état normal : ne rien réimporter ici
+            renderInventory();
         }, (error) => {
             console.error('❌ Erreur connexion inventaire:', error);
         });
@@ -1468,88 +1462,6 @@
             }
         };
 
-        window.importInitialInventory = async function () {
-            const initialInventory = [
-                { name: "Levure boulangère", quantity: 2, threshold: 1, unit: "sachets" },
-                { name: "Sucre glace", quantity: 300, threshold: 500, unit: "g" },
-                { name: "Nesquik", quantity: 150, threshold: 350, unit: "g" },
-                { name: "Sucre en poudre blanc", quantity: 1000, threshold: 500, unit: "g" },
-                { name: "Farine", quantity: 200, threshold: 1000, unit: "g" },
-                { name: "Café moulu Arabica", quantity: 200, threshold: 200, unit: "g" },
-                { name: "Thé fraise et menthe", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Thé au thym (2 Marmottes)", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Thé thym en feuille", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Thé Celestial Fruits rouges", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Thé vert et menthe", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Amandes effilées", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Thé verveine menthe", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Beurre de cacahuètes", quantity: 1, threshold: 1, unit: "pot" },
-                { name: "Confitures rouges", quantity: 7, threshold: 2, unit: "pots" },
-                { name: "Sucre de canne", quantity: 250, threshold: 500, unit: "g" },
-                { name: "Pâte à tartiner noisette", quantity: 3, threshold: 1, unit: "pots" },
-                { name: "Jus de citron", quantity: 0, threshold: 1, unit: "bouteille" },
-                { name: "Mélange graines et raisins", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Cookies", quantity: 2, threshold: 2, unit: "pièces" },
-                { name: "Gâteaux travail (Choco/Fraise)", quantity: 2, threshold: 1, unit: "boîtes" },
-                { name: "Dattes", quantity: 2, threshold: 1, unit: "sachets" },
-                { name: "Ananas en conserve", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Mangue en tranche conserve", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Dahl de lentille (sachet midi)", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Riz façon basquaise", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Paella (sachet)", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Crousti pané végétal", quantity: 1, threshold: 1, unit: "boîte" },
-                { name: "Tartine de sarrasin", quantity: 1, threshold: 1, unit: "paquet" },
-                { name: "Mélange céréales bio / légumes secs", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Fécule bio", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Pâtes (fond)", quantity: 100, threshold: 500, unit: "g" },
-                { name: "Long riz (1 pers)", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Lentilles corail (fond)", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Lentilles bocal (2028)", quantity: 1, threshold: 1, unit: "bocal" },
-                { name: "Sirop", quantity: 1, threshold: 1, unit: "bouteille" },
-                { name: "Huile d'olive", quantity: 1, threshold: 1, unit: "bouteille" },
-                { name: "Oignon frit", quantity: 1, threshold: 1, unit: "sachet" },
-                { name: "Vinaigre balsamique", quantity: 1, threshold: 1, unit: "bouteille" },
-                { name: "Pâte à lasagne", quantity: 1, threshold: 1, unit: "paquet" },
-                { name: "Biscotte", quantity: 1, threshold: 1, unit: "paquet" },
-                { name: "Crème de soja cuisine", quantity: 0, threshold: 1, unit: "bouteille" },
-                { name: "Bouillon de légume (cubes)", quantity: 3, threshold: 6, unit: "cubes" },
-                { name: "Nouilles", quantity: 0, threshold: 1, unit: "paquet" },
-                { name: "Papier aluminium", quantity: 1, threshold: 1, unit: "rouleau" },
-                { name: "Papier sulfurisé", quantity: 0, threshold: 1, unit: "rouleau" }
-            ];
-
-            const btn = document.getElementById('importBtn');
-            btn.disabled = true;
-            btn.textContent = "Import en cours…";
-
-            for (const item of initialInventory) {
-                const docData = {
-                    ...item,
-                    zone: 'placard', // All provided items were for dry storage
-                    timestamp: new Date()
-                };
-                try {
-                    await addDoc(collection(db, 'inventory-items'), docData);
-                } catch (error) {
-                    console.error(`❌ Erreur pour ${item.name}:`, error);
-                }
-            }
-
-
-
-            // Forcer le rafraîchissement de l'inventaire
-            setTimeout(() => {
-                // Recharger depuis Firebase
-                getDocs(inventoryQuery).then((snapshot) => {
-                    inventory = [];
-                    snapshot.forEach((doc) => {
-                        inventory.push({ id: doc.id, ...doc.data() });
-                    });
-                    renderInventory();
-                });
-                showToast('Inventaire initial importé');
-            }, 1000);
-        };
         // Articles non-vitaux (toujours OK même si stock bas)
         const nonVitalItems = ['thé', 'the', 'café', 'cafe', 'tisane', 'infusion'];
 
@@ -1561,9 +1473,12 @@
             const vital = inventory.filter(i => !isNonVital(i.name));
             const nEmpty = vital.filter(i => i.quantity === 0).length;
             const nLow = vital.filter(i => i.quantity > 0 && i.quantity <= i.threshold).length;
-            document.getElementById('stockCaption').textContent = (nEmpty || nLow)
-                ? `${nEmpty} en rupture · ${nLow} ${plural(nLow, 'bientôt épuisé', 'bientôt épuisés')}`
-                : 'Tout est en stock';
+            document.getElementById('stockCaption').textContent = inventory.length === 0
+                ? 'Rien en stock'
+                : (nEmpty || nLow)
+                    ? `${nEmpty} en rupture · ${nLow} ${plural(nLow, 'bientôt épuisé', 'bientôt épuisés')}`
+                    : 'Tout est en stock';
+            updateSuggestions();
 
             // Apply filter
             let filteredInventory = inventory.filter(item => {
@@ -1603,7 +1518,6 @@
                 section('alerte', 'Rupture', emptyStock) +
                 section('warn', 'Stock bas', lowStock) +
                 section('ok', 'En stock', goodStock);
-            updateSuggestions();
         }
 
         function createInventoryItemHTML(item) {
