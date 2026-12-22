@@ -3,50 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#ECECE8">
+    <meta name="theme-color" content="#F2F3EE">
     <title>Courses — Bourogne</title>
     <style>
-        /* Direction : signalétique de rayon — voir DESIGN.md */
-
-        @font-face {
-            font-family: 'Benz Grotesk';
-            src: url('Benz Grotesk.ttf') format('truetype');
-            font-weight: 800;
-            font-display: swap;
-        }
+        /* Direction : vert pétrole et menthe, formes douces — voir DESIGN.md */
 
         :root {
-            --bg: #ECECE8;
-            --paper: #F6F6F3;
-            --hover: #E0E0DA;
-            --ink: #161616;
-            --ink-2: #55554F;
-            --line: #161616;
-            --line-soft: #C4C4BD;
-            --frais: #1F4FA8;
-            --sec: #E3AE1E;
-            --alerte: #C8321E;
-            --ok: #2F7D3A;
-            --on-dark: #F6F6F3;
+            --bg: #F2F3EE;
+            --panel: #FAFAF7;
+            --cream: #EEE9E0;
+            --cream-2: #E3DDD2;
+            --pill: #E6E8E2;
+            --ink: #13201D;
+            --ink-2: #5A6561;
+            --line: #E2E4DE;
+            --green: #17463F;
+            --green-hover: #0E332E;
+            --teal: #2C7A6B;
+            --mint: #C8EEE2;
+            --mint-strong: #A3E4D1;
+            --dark: #151917;
+            --on-dark: #F7F8F4;
+            --alerte: #B93A26;
+            --alerte-bg: #F7E0DA;
+            --warn: #855708;
+            --warn-bg: #F4E8CF;
+            --ok: #2F9A6F;
 
-            --cat-fruits-legumes: #2F7D3A;
-            --cat-viandes-poissons: #8E2C3A;
-            --cat-produits-laitiers: #9CB9DA;
-            --cat-boulangerie: #A8692F;
-            --cat-boissons: #2A8C9E;
-            --cat-epicerie: #D9822B;
-            --cat-surgeles: #86CFE0;
-            --cat-hygiene-maison: #6A4F9C;
-            --cat-autre: #8A8A84;
+            --cat-fruits-legumes: #3E9B57;
+            --cat-viandes-poissons: #B0414F;
+            --cat-produits-laitiers: #8FB3DA;
+            --cat-boulangerie: #C08B4E;
+            --cat-boissons: #3796A8;
+            --cat-epicerie: #E39A45;
+            --cat-surgeles: #7CC9DC;
+            --cat-hygiene-maison: #8566B8;
+            --cat-autre: #A2A8A4;
 
-            --display: 'Benz Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            --text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            --pad: 1rem;
-            --tap: 2.75rem;
-        }
-
-        @media (min-width: 900px) {
-            :root { --pad: 1.5rem; }
+            --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --r-card: 1.75rem;
+            --r-panel: 1.5rem;
+            --gutter: 1rem;
         }
 
         *, *::before, *::after {
@@ -58,13 +55,13 @@
         html { -webkit-text-size-adjust: 100%; }
 
         body {
-            font-family: var(--text);
+            font-family: var(--font);
             font-size: 1rem;
             line-height: 1.4;
             color: var(--ink);
             background: var(--bg);
             min-height: 100vh;
-            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-font-smoothing: antialiased;
         }
 
         button, input, select {
@@ -75,24 +72,12 @@
         button {
             background: none;
             border: 0;
-            border-radius: 0;
             cursor: pointer;
         }
 
         :focus-visible {
-            outline: 3px solid var(--frais);
+            outline: 3px solid var(--teal);
             outline-offset: 2px;
-        }
-
-        /* Cases de grille : contour à l'intérieur, clair sur fond foncé */
-        .tab:focus-visible, .cat:focus-visible, .tool:focus-visible, .filter:focus-visible,
-        .zone-btn:focus-visible, .btn-add:focus-visible {
-            outline-offset: -4px;
-        }
-
-        .tab.active:focus-visible, .cat.active:focus-visible, .filter.active:focus-visible,
-        .zone-btn.active-fresh:focus-visible, .btn-add:focus-visible {
-            outline-color: var(--on-dark);
         }
 
         .hidden { display: none !important; }
@@ -106,59 +91,53 @@
             white-space: nowrap;
         }
 
-        .app {
-            max-width: 75rem;
-            margin: 0 auto;
-            min-height: 100vh;
+        .ic {
+            flex: none;
+            width: 1.375rem;
+            height: 1.375rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
-        @media (min-width: 75rem) {
-            .app { border-inline: 1px solid var(--line); }
+        .app {
+            max-width: 68rem;
+            margin: 0 auto;
+            padding: calc(env(safe-area-inset-top) + 1rem) var(--gutter) calc(7.5rem + env(safe-area-inset-bottom));
         }
 
         /* ---------- En-tête ---------- */
 
-        .masthead {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: var(--bg);
-            border-bottom: 1px solid var(--line);
-            padding-top: env(safe-area-inset-top);
-        }
-
-        .masthead-top {
+        .topbar {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: 0.875rem var(--pad) 0.75rem;
+            padding: 0.25rem 0.25rem 1rem;
         }
 
-        .brand {
-            display: flex;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0 0.75rem;
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: clamp(1.875rem, 7vw, 3rem);
-            line-height: 0.95;
+        .title {
+            font-size: 1.75rem;
+            font-weight: 700;
             letter-spacing: -0.02em;
+            line-height: 1.1;
         }
 
-        .brand-month {
-            font-family: var(--text);
-            font-weight: 400;
-            font-size: 0.9375rem;
-            letter-spacing: 0;
+        .subtitle {
+            margin-top: 0.125rem;
+            font-size: 0.875rem;
             color: var(--ink-2);
         }
 
         .sync {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 999px;
+            background: var(--panel);
             font-size: 0.8125rem;
             color: var(--ink-2);
             white-space: nowrap;
@@ -166,348 +145,465 @@
 
         .sync::before {
             content: '';
-            flex: none;
-            width: 0.625rem;
-            height: 0.625rem;
-            background: var(--line-soft);
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: #B8BEB9;
         }
 
         .sync[data-state="ok"]::before { background: var(--ok); }
         .sync[data-state="error"]::before { background: var(--alerte); }
 
-        .tabs {
+        /* ---------- Mise en page ---------- */
+
+        .layout {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border-top: 1px solid var(--line);
+            gap: 1.5rem;
         }
 
-        .tab {
-            min-height: 3rem;
-            padding: 0.625rem var(--pad);
-            text-align: left;
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: 1.125rem;
-            border-left: 1px solid var(--line);
-        }
-
-        .tab:first-child { border-left: 0; }
-        .tab:hover { background: var(--hover); }
-
-        .tab.active {
-            background: var(--ink);
-            color: var(--on-dark);
-        }
-
-        /* ---------- Saisie ---------- */
-
-        .composer { border-bottom: 1px solid var(--line); }
-
-        .field {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            min-height: 3.25rem;
-            padding: 0.75rem var(--pad);
-            background: var(--paper);
-            border: 0;
-            border-radius: 0;
-            font-size: 1.0625rem;
-            appearance: none;
-            -webkit-appearance: none;
-        }
-
-        .field::placeholder { color: var(--ink-2); }
-
-        .field:focus-visible {
-            outline: 3px solid var(--frais);
-            outline-offset: -3px;
-        }
-
-        select.field {
-            padding-right: 2.5rem;
-            background-image:
-                linear-gradient(45deg, transparent 50%, var(--ink) 50%),
-                linear-gradient(135deg, var(--ink) 50%, transparent 50%);
-            background-position: right 1.25rem center, right 0.9rem center;
-            background-size: 0.375rem 0.375rem;
-            background-repeat: no-repeat;
-        }
-
-        .btn-add {
-            flex: none;
-            min-width: 6.5rem;
-            min-height: 3.25rem;
-            padding: 0 1.25rem;
-            background: var(--ink);
-            color: var(--on-dark);
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: 1.0625rem;
-            text-align: left;
-        }
-
-        .btn-add:hover { background: #3A3A36; }
-
-        .field-row { display: flex; }
-
-        /* Champs avec libellé visible */
-        .f {
-            display: flex;
-            flex-direction: column;
-            background: var(--paper);
-        }
-
-        .f-label {
-            padding: 0.5rem var(--pad) 0;
-            font-size: 0.75rem;
-            color: var(--ink-2);
-        }
-
-        .f .field {
-            min-height: 2.625rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.625rem;
-        }
-
-        /* Grilles à filets : le fond du conteneur dessine les filets */
-        .ruled {
+        .stack {
             display: grid;
-            gap: 1px;
-            background: var(--line);
+            gap: 0.75rem;
+            align-content: start;
         }
 
-        .recipe-form { grid-template-columns: 1fr; }
+        @media (min-width: 960px) {
+            :root { --gutter: 1.5rem; }
 
-        .stock-form {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .stock-form .seg,
-        .stock-form .f--name,
-        .stock-form .btn-add { grid-column: 1 / -1; }
-
-        @media (min-width: 900px) {
-            .recipe-form { grid-template-columns: 1fr 2fr auto; }
-
-            .stock-form {
-                grid-template-columns: auto 1fr 6.5rem 6.5rem 10rem auto;
+            .layout {
+                grid-template-columns: minmax(20rem, 24rem) 1fr;
+                align-items: start;
+                gap: 2rem;
             }
 
-            .stock-form .seg,
-            .stock-form .f--name,
-            .stock-form .btn-add { grid-column: auto; }
+            .side {
+                position: sticky;
+                top: 1.5rem;
+            }
         }
 
-        .seg {
+        /* ---------- Carte résumé (crème) ---------- */
+
+        .summary {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--line);
+            gap: 0.125rem;
+            padding: 1.25rem;
+            border-radius: var(--r-card);
+            background: var(--cream);
         }
 
-        .zone-btn {
-            min-height: 3rem;
-            padding: 0 1.25rem;
-            background: var(--paper);
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: 1.0625rem;
-            text-align: left;
-        }
-
-        .zone-btn:hover { background: var(--hover); }
-
-        .zone-btn.active-fresh {
-            background: var(--frais);
-            color: var(--on-dark);
-        }
-
-        .zone-btn.active-sec {
-            background: var(--sec);
-            color: var(--ink);
-        }
-
-        /* Rayons */
-        .cats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--line-soft);
-            border-top: 1px solid var(--line);
-        }
-
-        @media (min-width: 900px) {
-            .cats { grid-template-columns: repeat(9, 1fr); }
-        }
-
-        .cat {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            min-height: var(--tap);
-            padding: 0.5rem 0.75rem;
-            background: var(--bg);
-            font-size: 0.875rem;
-            line-height: 1.15;
-            text-align: left;
-        }
-
-        .cat:hover { background: var(--hover); }
-
-        .cat.active {
-            background: var(--ink);
-            color: var(--on-dark);
-        }
-
-        .cat.active .sw { outline: 1px solid var(--on-dark); }
-
-        .sw {
-            flex: none;
-            display: inline-block;
-            width: 0.75rem;
-            height: 0.75rem;
-            background: var(--c, var(--cat-autre));
-        }
-
-        /* Outils sous la saisie */
-        .tools { display: flex; flex-wrap: wrap; }
-
-        .tool {
-            flex: 1 1 auto;
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-            min-height: var(--tap);
-            padding: 0.5rem var(--pad);
-            border-top: 1px solid var(--line);
+        .summary-label {
             font-size: 0.9375rem;
-            text-align: left;
+            font-weight: 600;
         }
 
-        .tool:hover { background: var(--hover); }
-        .tool + .tool { border-left: 1px solid var(--line); }
-
-        .suggestions-toggle-btn { display: none; }
-        .suggestions-toggle-btn.has-suggestions { display: flex; }
-
-        .sq {
-            flex: none;
-            width: 0.75rem;
-            height: 0.75rem;
-            background: var(--alerte);
-        }
-
-        .tool-count {
-            font-weight: 700;
+        .summary-value {
+            display: flex;
+            align-items: baseline;
+            gap: 0.375rem;
+            margin-top: 0.375rem;
+            font-size: 2.75rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1;
             font-variant-numeric: tabular-nums;
         }
 
-        .tool-arrow {
-            margin-left: auto;
-            font-size: 0.75rem;
+        .summary-unit {
+            font-size: 1.125rem;
+            font-weight: 500;
+            letter-spacing: 0;
         }
 
-        .suggestions-panel {
-            padding: 0.75rem var(--pad) 1rem;
-            border-top: 1px solid var(--line);
+        .summary-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
         }
 
-        .suggestions-hint {
-            margin-bottom: 0.625rem;
-            font-size: 0.8125rem;
+        .summary-caption {
+            font-size: 0.875rem;
             color: var(--ink-2);
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            min-height: 2.5rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 999px;
+            background: var(--cream-2);
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pill-btn:hover { background: #D8D1C4; }
+        .pill-btn .ic { width: 1.125rem; height: 1.125rem; }
+        .pill-btn--light { background: var(--pill); }
+        .pill-btn--light:hover { background: #DADDD6; }
+
+        .suggestions-toggle-btn { display: none; }
+        .suggestions-toggle-btn.has-suggestions { display: inline-flex; }
+        .suggestions-toggle-btn .chev { transition: transform 0.2s ease; }
+        .suggestions-toggle-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+        #suggestionsArrow { display: none; }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.3125rem 0.75rem;
+            border-radius: 999px;
+            background: var(--pill);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* ---------- Carte sombre : stock bas ---------- */
+
+        .promo {
+            padding: 1.25rem;
+            border-radius: var(--r-panel);
+            background: var(--dark);
+            color: var(--on-dark);
+        }
+
+        .promo-title {
+            font-size: 1.0625rem;
+            font-weight: 600;
+        }
+
+        .promo-text {
+            margin-top: 0.25rem;
+            font-size: 0.9375rem;
+            color: #CBD1CD;
+        }
+
+        .promo mark {
+            padding: 0 0.25rem;
+            border-radius: 0.25rem;
+            background: var(--mint-strong);
+            color: var(--green);
+            font-weight: 600;
         }
 
         .chips {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
+            margin-top: 1rem;
         }
 
         .chip {
             min-height: 2.5rem;
-            padding: 0.375rem 0.75rem;
-            background: var(--paper);
-            border: 1px solid var(--ink);
-            font-size: 0.9375rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 999px;
+            background: var(--mint);
+            color: var(--green);
+            font-size: 0.875rem;
+            font-weight: 600;
             text-align: left;
         }
 
-        .chip:hover {
-            background: var(--ink);
+        .chip:hover { background: var(--mint-strong); }
+        .chip-qty { font-weight: 400; }
+
+        /* ---------- Saisie ---------- */
+
+        .add-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+            border-radius: 999px;
+            background: var(--panel);
+        }
+
+        .add-row:focus-within {
+            outline: 3px solid var(--teal);
+            outline-offset: 2px;
+        }
+
+        .add-row .field {
+            width: 100%;
+            min-width: 0;
+            padding: 0.625rem 0;
+            border: 0;
+            background: transparent;
+            font-size: 1.0625rem;
+        }
+
+        .add-row .field:focus-visible { outline: none; }
+
+        .field::placeholder,
+        .input::placeholder { color: var(--ink-2); }
+
+        .round-btn {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: var(--green);
             color: var(--on-dark);
         }
 
-        .chip-qty { color: var(--ink-2); }
-        .chip:hover .chip-qty { color: inherit; }
+        .round-btn:hover { background: var(--green-hover); }
 
-        /* ---------- Bandeaux (panneaux de rayon) ---------- */
-
-        .band {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1rem;
-            min-height: 5.5rem;
-            padding: 1.25rem var(--pad) 0.75rem;
+        .group-label {
+            padding: 0.25rem 0.25rem 0;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--ink-2);
         }
 
-        .band--frais { background: var(--frais); color: var(--on-dark); }
-        .band--sec { background: var(--sec); color: var(--ink); }
-        .band--plain { color: var(--ink); border-bottom: 1px solid var(--line); }
-
-        .band-title,
-        .band-count {
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: clamp(2.125rem, 8vw, 3.25rem);
-            line-height: 0.9;
-            letter-spacing: -0.02em;
+        .cats {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            margin: 0 calc(-1 * var(--gutter));
+            padding: 0.125rem var(--gutter) 0.25rem;
+            scrollbar-width: none;
         }
 
-        .band-count {
-            display: flex;
-            align-items: baseline;
-            gap: 0.375rem;
+        .cats::-webkit-scrollbar { display: none; }
+
+        @media (min-width: 960px) {
+            .cats {
+                flex-wrap: wrap;
+                overflow: visible;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        .cat {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 2.5rem;
+            padding: 0.5rem 0.875rem;
+            border: 1.5px solid transparent;
+            border-radius: 999px;
+            background: var(--panel);
+            font-size: 0.875rem;
+            font-weight: 500;
             white-space: nowrap;
         }
 
-        .band-unit {
-            font-family: var(--text);
-            font-weight: 400;
-            font-size: 0.8125rem;
-            letter-spacing: 0;
+        .cat:hover { background: var(--pill); }
+
+        .cat.active {
+            border-color: var(--mint-strong);
+            background: var(--mint);
+            color: var(--green);
+            font-weight: 600;
         }
 
-        /* ---------- Liste ---------- */
+        .sw {
+            flex: none;
+            display: inline-block;
+            width: 0.625rem;
+            height: 0.625rem;
+            border-radius: 50%;
+            background: var(--c, var(--cat-autre));
+        }
 
-        .aisles { display: grid; }
+        /* Formulaires (recette, stock) */
+        .form-card {
+            display: grid;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: var(--r-panel);
+            background: var(--panel);
+        }
 
-        @media (min-width: 900px) {
-            .aisles {
-                grid-template-columns: 1fr 1fr;
-                align-items: start;
-            }
+        .form-title {
+            padding: 0.25rem 0.25rem 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
 
-            .aisle + .aisle { border-left: 1px solid var(--line); }
-            .aisle { min-height: 60vh; }
+        .lbl {
+            display: grid;
+            gap: 0.375rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--ink-2);
+        }
+
+        .input {
+            width: 100%;
+            min-width: 0;
+            min-height: 3rem;
+            padding: 0.75rem 1rem;
+            border: 0;
+            border-radius: 1rem;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 1.0625rem;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        select.input {
+            padding-right: 2.5rem;
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+                linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+            background-position: right 1.25rem center, right 0.9rem center;
+            background-size: 0.375rem 0.375rem;
+            background-repeat: no-repeat;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .stock-grid .span-all { grid-column: 1 / -1; }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 3rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 999px;
+            background: var(--green);
+            color: var(--on-dark);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover { background: var(--green-hover); }
+        .btn-primary .ic { width: 1.25rem; height: 1.25rem; }
+
+        .seg {
+            display: grid;
+            grid-template-columns: repeat(var(--n, 2), 1fr);
+            padding: 0.25rem;
+            border-radius: 999px;
+            background: var(--bg);
+        }
+
+        .summary .seg {
+            margin-top: 0.75rem;
+            background: var(--cream-2);
+        }
+
+        .zone-btn,
+        .filter {
+            min-height: 2.5rem;
+            padding: 0 0.75rem;
+            border-radius: 999px;
+            color: var(--ink-2);
+            font-size: 0.9375rem;
+            font-weight: 600;
+        }
+
+        .zone-btn:hover,
+        .filter:hover { color: var(--ink); }
+
+        .zone-btn.active-fresh,
+        .zone-btn.active-sec,
+        .filter.active {
+            background: var(--green);
+            color: var(--on-dark);
+        }
+
+        /* ---------- Listes ---------- */
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-height: 2.5rem;
+            padding: 0 0.25rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .panels {
+            display: grid;
+            gap: 0.75rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1240px) {
+            .panels--two { grid-template-columns: 1fr 1fr; }
+        }
+
+        .panel {
+            padding: 0.375rem 0 0.5rem;
+            border-radius: var(--r-panel);
+            background: var(--panel);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem 0.5rem;
+        }
+
+        .panel-ic {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--mint);
+            color: var(--green);
+        }
+
+        .panel-ic .ic { width: 1.25rem; height: 1.25rem; }
+        .panel-ic--sec { background: var(--cream); color: #6E5328; }
+        .panel-ic--alerte { background: var(--alerte-bg); color: var(--alerte); }
+        .panel-ic--warn { background: var(--warn-bg); color: var(--warn); }
+
+        .panel-title {
+            flex: 1;
+            font-size: 1.125rem;
+            font-weight: 600;
         }
 
         .row {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
+            display: flex;
             align-items: center;
             gap: 0.5rem;
             min-height: 3.75rem;
-            padding: 0.375rem 0.25rem 0.375rem calc(var(--pad) - 0.6875rem);
-            border-bottom: 1px solid var(--line-soft);
+            padding: 0.25rem 0.5rem 0.25rem 0.25rem;
         }
 
-        .row-body { min-width: 0; }
+        .row + .row {
+            background: linear-gradient(var(--line), var(--line)) right top / calc(100% - 3.5rem) 1px no-repeat;
+        }
+
+        .row--stock + .row--stock { background-size: calc(100% - 1rem) 1px; }
+
+        .row-body {
+            flex: 1;
+            min-width: 0;
+        }
 
         .row-name {
-            font-size: 1.0625rem;
+            font-size: 1rem;
             font-weight: 500;
             overflow-wrap: anywhere;
         }
@@ -526,99 +622,149 @@
             display: inline-flex;
             align-items: center;
             gap: 0.375rem;
-            color: var(--ink);
         }
 
-        .tag .sw {
-            width: 0.625rem;
-            height: 0.625rem;
-        }
+        .tag .sw { width: 0.5rem; height: 0.5rem; }
 
         .is-done .row-name {
             text-decoration: line-through;
-            text-decoration-thickness: 2px;
             color: var(--ink-2);
         }
 
-        .is-done .tag { color: var(--ink-2); }
+        .badge-done {
+            flex: none;
+            padding: 0.3125rem 0.75rem;
+            border-radius: 999px;
+            background: var(--green);
+            color: var(--on-dark);
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
 
-        /* Case à cocher carrée */
+        /* Case ronde */
         .check {
+            flex: none;
             position: relative;
-            width: var(--tap);
-            height: var(--tap);
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
         }
 
         .check::before {
             content: '';
             position: absolute;
-            inset: 0.6875rem;
-            border: 2px solid var(--ink);
-            background: var(--paper);
+            inset: 0.5625rem;
+            border: 2px solid #AEB6B1;
+            border-radius: 50%;
         }
 
-        .check[aria-checked="true"]::before { background: var(--ink); }
+        .check:hover::before { border-color: var(--teal); }
+
+        .check[aria-checked="true"]::before {
+            border-color: var(--green);
+            background: var(--green);
+        }
 
         .check[aria-checked="true"]::after {
             content: '';
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 0.375rem;
-            height: 0.6875rem;
+            width: 0.3125rem;
+            height: 0.625rem;
             border: solid var(--on-dark);
             border-width: 0 2px 2px 0;
             transform: translate(-50%, -60%) rotate(45deg);
         }
 
-        .check:hover::before { background: var(--hover); }
-        .check[aria-checked="true"]:hover::before { background: #3A3A36; }
-
-        .del {
-            width: var(--tap);
-            height: var(--tap);
-            font-size: 1.5rem;
-            line-height: 1;
+        .icon-btn {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
             color: var(--ink-2);
         }
 
-        .del:hover {
-            background: var(--hover);
+        .icon-btn .ic { width: 1.125rem; height: 1.125rem; }
+
+        .icon-btn:hover {
+            background: var(--alerte-bg);
             color: var(--alerte);
         }
 
         .empty-state,
         .loading {
-            padding: 1.25rem var(--pad);
+            padding: 0.5rem 1rem 1rem;
+            font-size: 0.9375rem;
             color: var(--ink-2);
         }
 
-        /* ---------- Recettes ---------- */
+        /* Stock */
+        .row--stock { padding-left: 1rem; }
 
-        .recipe {
-            display: grid;
-            gap: 0.875rem 1.5rem;
-            padding: 1.25rem var(--pad);
-            border-bottom: 1px solid var(--line);
+        .qty {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
         }
 
-        @media (min-width: 900px) {
-            .recipe {
-                grid-template-columns: 1fr 2fr auto;
-                align-items: start;
-            }
+        .qty-btn {
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--pill);
+        }
+
+        .qty-btn .ic { width: 1.125rem; height: 1.125rem; }
+
+        .qty-btn:hover {
+            background: var(--mint);
+            color: var(--green);
+        }
+
+        .qty-val {
+            min-width: 3.75rem;
+            text-align: center;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .qty-val small {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--ink-2);
+        }
+
+        .is-empty .qty-val { color: var(--alerte); }
+
+        /* Recettes */
+        .recipe {
+            display: grid;
+            gap: 0.875rem;
+            padding: 1rem 0.75rem 1.25rem 1.25rem;
+        }
+
+        .recipe-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
         }
 
         .recipe-name {
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: 1.5rem;
-            line-height: 1;
+            flex: 1;
+            font-size: 1.125rem;
+            font-weight: 600;
             overflow-wrap: anywhere;
         }
 
         .recipe-meta {
-            margin-top: 0.375rem;
+            margin-top: 0.125rem;
             font-size: 0.8125rem;
             color: var(--ink-2);
         }
@@ -627,152 +773,77 @@
             list-style: none;
             display: flex;
             flex-wrap: wrap;
-            font-size: 1rem;
+            gap: 0.375rem;
+            padding-right: 0.5rem;
         }
 
-        .ingredients li:not(:last-child)::after {
-            content: '·';
-            margin: 0 0.5rem;
-            color: var(--ink-2);
-        }
+        .recipe .btn-primary { justify-self: start; }
 
-        .recipe-actions {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.25rem;
-        }
+        /* ---------- Barre d'onglets flottante ---------- */
 
-        .btn-line {
-            flex: 1 1 auto;
-            min-height: var(--tap);
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--ink);
-            font-weight: 500;
-            text-align: left;
-        }
-
-        .btn-line:hover {
-            background: var(--ink);
-            color: var(--on-dark);
-        }
-
-        /* ---------- Stock ---------- */
-
-        .filters {
+        .tabbar {
+            position: fixed;
+            left: 50%;
+            bottom: calc(0.75rem + env(safe-area-inset-bottom));
+            z-index: 20;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            border-bottom: 1px solid var(--line);
+            width: min(22rem, calc(100% - 2rem));
+            padding: 0.375rem;
+            border-radius: 1.75rem;
+            background: #E7E9E3;
+            box-shadow: 0 0.5rem 1.5rem rgba(19, 32, 29, 0.12);
+            transform: translateX(-50%);
         }
 
-        .filter {
-            min-height: var(--tap);
-            padding: 0.5rem var(--pad);
-            border-left: 1px solid var(--line);
-            font-weight: 500;
-            text-align: left;
-        }
-
-        .filter:first-child { border-left: 0; }
-        .filter:hover { background: var(--hover); }
-
-        .filter.active {
-            background: var(--ink);
-            color: var(--on-dark);
-        }
-
-        .subhead {
+        .tab {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 0.625rem;
-            padding: 1.75rem var(--pad) 0.5rem;
-            border-bottom: 1px solid var(--line);
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: 1.25rem;
-        }
-
-        .subhead .sq { width: 0.875rem; height: 0.875rem; }
-
-        .subhead--warn .sq {
-            background: transparent;
-            border: 2px solid var(--alerte);
-        }
-
-        .subhead--ok .sq {
-            background: transparent;
-            border: 2px solid var(--ink);
-        }
-
-        .subhead-count { margin-left: auto; }
-
-        .row--stock {
-            grid-template-columns: 1fr auto auto;
-            padding-left: var(--pad);
-        }
-
-        @media (min-width: 900px) {
-            .stock-rows {
-                columns: 2;
-                column-gap: 0;
-                column-rule: 1px solid var(--line-soft);
-            }
-
-            .stock-rows .row { break-inside: avoid; }
-        }
-
-        .qty {
-            display: flex;
-            align-items: center;
-        }
-
-        .qty-btn {
-            width: var(--tap);
-            height: var(--tap);
-            border: 1px solid var(--ink);
-            font-size: 1.25rem;
-            line-height: 1;
-        }
-
-        .qty-btn:hover {
-            background: var(--ink);
-            color: var(--on-dark);
-        }
-
-        .qty-val {
-            min-width: 4.5rem;
-            padding: 0 0.375rem;
-            text-align: center;
-            font-weight: 600;
-            font-size: 1.0625rem;
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-
-        .qty-val small {
-            font-weight: 400;
-            font-size: 0.75rem;
+            gap: 0.125rem;
+            padding: 0.25rem 0 0.375rem;
+            border-radius: 1.375rem;
             color: var(--ink-2);
+            font-size: 0.75rem;
+            font-weight: 500;
         }
 
-        .is-empty .qty-val { color: var(--alerte); }
+        .tab-ic {
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+        }
+
+        .tab:hover { color: var(--ink); }
+        .tab.active { color: var(--ink); font-weight: 600; }
+
+        .tab.active .tab-ic {
+            background: var(--mint);
+            color: var(--green);
+        }
 
         /* ---------- Message temporaire ---------- */
 
         .toast {
             position: fixed;
-            left: var(--pad);
-            right: var(--pad);
-            bottom: calc(1rem + env(safe-area-inset-bottom));
-            z-index: 100;
-            max-width: 28rem;
+            left: 1rem;
+            right: 1rem;
+            bottom: calc(6.25rem + env(safe-area-inset-bottom));
+            z-index: 30;
+            max-width: 24rem;
             margin: 0 auto;
-            padding: 0.875rem 1rem;
-            background: var(--ink);
+            padding: 0.875rem 1.25rem;
+            border-radius: 999px;
+            background: var(--green);
             color: var(--on-dark);
             font-size: 0.9375rem;
+            text-align: center;
             opacity: 0;
-            transform: translateY(150%);
+            transform: translateY(1rem);
             transition: transform 0.2s ease, opacity 0.2s ease;
+            pointer-events: none;
         }
 
         .toast.show {
@@ -789,163 +860,205 @@
     </style>
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.5" cy="19.6" r="1.3"/><circle cx="16.8" cy="19.6" r="1.3"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5v-14Z"/><path d="M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.6Z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></symbol>
+        <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5Z"/><path d="M3 4.5h18v4H3z"/><path d="M10 12.5h4"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2h.01"/></symbol>
+        <symbol id="i-low" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    </svg>
+
     <div id="mainApp" class="app">
-        <header class="masthead">
-            <div class="masthead-top">
-                <h1 class="brand">Courses <span class="brand-month" id="monthTitle"></span></h1>
-                <p class="sync" id="syncStatus" data-state="pending" role="status">Connexion…</p>
+        <header class="topbar">
+            <div>
+                <h1 class="title">Courses</h1>
+                <p class="subtitle" id="monthTitle"></p>
             </div>
-            <nav class="tabs" aria-label="Sections">
-                <button class="tab active" id="tabListe" aria-current="page" onclick="switchTab('liste')">Liste</button>
-                <button class="tab" id="tabRecettes" onclick="switchTab('recettes')">Recettes</button>
-                <button class="tab" id="tabInventaire" onclick="switchTab('inventaire')">Stock</button>
-            </nav>
+            <p class="sync" id="syncStatus" data-state="pending" role="status">Connexion…</p>
         </header>
 
-        <section class="composer" aria-label="Ajouter">
-            <!-- Liste : ajouter un article -->
-            <div id="addItemForm">
-                <div class="field-row">
-                    <label for="newItem" class="visually-hidden">Article à ajouter</label>
-                    <input type="text" id="newItem" class="field" placeholder="Ajouter un article…" autocomplete="off" enterkeyhint="done">
-                    <button class="btn-add" onclick="addItem()">Ajouter</button>
-                </div>
-
-                <div class="cats" id="categorySelector" role="group" aria-label="Rayon">
-                    <button type="button" class="cat" data-category="fruits-legumes" aria-pressed="false" onclick="selectCategory('fruits-legumes')"><i class="sw" style="--c: var(--cat-fruits-legumes)"></i>Fruits &amp; légumes</button>
-                    <button type="button" class="cat" data-category="viandes-poissons" aria-pressed="false" onclick="selectCategory('viandes-poissons')"><i class="sw" style="--c: var(--cat-viandes-poissons)"></i>Viande &amp; poisson</button>
-                    <button type="button" class="cat" data-category="produits-laitiers" aria-pressed="false" onclick="selectCategory('produits-laitiers')"><i class="sw" style="--c: var(--cat-produits-laitiers)"></i>Crèmerie</button>
-                    <button type="button" class="cat" data-category="boulangerie" aria-pressed="false" onclick="selectCategory('boulangerie')"><i class="sw" style="--c: var(--cat-boulangerie)"></i>Boulangerie</button>
-                    <button type="button" class="cat" data-category="boissons" aria-pressed="false" onclick="selectCategory('boissons')"><i class="sw" style="--c: var(--cat-boissons)"></i>Boissons</button>
-                    <button type="button" class="cat" data-category="epicerie" aria-pressed="false" onclick="selectCategory('epicerie')"><i class="sw" style="--c: var(--cat-epicerie)"></i>Épicerie</button>
-                    <button type="button" class="cat" data-category="surgeles" aria-pressed="false" onclick="selectCategory('surgeles')"><i class="sw" style="--c: var(--cat-surgeles)"></i>Surgelés</button>
-                    <button type="button" class="cat" data-category="hygiene-maison" aria-pressed="false" onclick="selectCategory('hygiene-maison')"><i class="sw" style="--c: var(--cat-hygiene-maison)"></i>Maison</button>
-                    <button type="button" class="cat active" data-category="autre" aria-pressed="true" onclick="selectCategory('autre')"><i class="sw" style="--c: var(--cat-autre)"></i>Autre</button>
-                </div>
-
-                <div class="tools">
-                    <button id="suggestionsToggleBtn" class="tool suggestions-toggle-btn" aria-expanded="false" aria-controls="stockSuggestions" onclick="toggleSuggestionsPanel()">
-                        <span class="sq" aria-hidden="true"></span>
-                        À racheter <span class="tool-count" id="suggestionsCount">0</span>
-                        <span class="tool-arrow" id="suggestionsArrow" aria-hidden="true">▼</span>
-                    </button>
-                    <button id="clearPurchasedBtn" class="tool" onclick="clearPurchased()" style="display:none;">Retirer les articles achetés</button>
-                </div>
-
-                <div id="stockSuggestions" class="suggestions-panel hidden">
-                    <p class="suggestions-hint">Stock bas à la maison. Touchez un article pour l'ajouter à la liste.</p>
-                    <div id="suggestionsList" class="chips"></div>
-                </div>
-            </div>
-
-            <!-- Recettes : ajouter une recette -->
-            <div id="addRecipeForm" class="hidden">
-                <div class="ruled recipe-form">
-                    <label class="f">
-                        <span class="f-label">Recette</span>
-                        <input type="text" id="recipeName" class="field" placeholder="ex. Lasagnes" autocomplete="off">
-                    </label>
-                    <label class="f">
-                        <span class="f-label">Ingrédients, séparés par des virgules</span>
-                        <input type="text" id="recipeIngredients" class="field" placeholder="ex. pâtes, tomates, mozzarella" autocomplete="off">
-                    </label>
-                    <button class="btn-add" onclick="addRecipe()">Ajouter</button>
-                </div>
-            </div>
-
-            <!-- Stock : ajouter un article -->
-            <div id="addInventoryForm" class="hidden">
-                <div class="ruled stock-form">
-                    <div class="seg" role="group" aria-label="Zone">
-                        <button type="button" class="zone-btn active-fresh" id="zoneFraisBtn" aria-pressed="true" onclick="selectInventoryZone('frais')">Frais</button>
-                        <button type="button" class="zone-btn" id="zoneSecBtn" aria-pressed="false" onclick="selectInventoryZone('sec')">Sec</button>
+        <div class="layout">
+            <section class="side" aria-label="Ajouter">
+                <!-- Liste -->
+                <div id="addItemForm" class="stack">
+                    <div class="summary">
+                        <p class="summary-label">Ma liste</p>
+                        <p class="summary-value"><span id="totalCount">0</span><span class="summary-unit" id="totalUnit">article</span></p>
+                        <div class="summary-foot">
+                            <p class="summary-caption">à prendre en magasin</p>
+                            <button id="suggestionsToggleBtn" class="pill-btn suggestions-toggle-btn" aria-expanded="false" aria-controls="stockSuggestions" onclick="toggleSuggestionsPanel()">
+                                À racheter <span id="suggestionsCount">0</span>
+                                <svg class="ic chev"><use href="#i-chev"/></svg>
+                                <span id="suggestionsArrow" aria-hidden="true"></span>
+                            </button>
+                        </div>
                     </div>
-                    <label class="f f--name">
-                        <span class="f-label">Article</span>
-                        <input type="text" id="newInventoryItem" class="field" placeholder="ex. Farine" autocomplete="off">
-                    </label>
-                    <label class="f">
-                        <span class="f-label">Quantité</span>
-                        <input type="number" id="inventoryQuantity" class="field" value="1" min="0" inputmode="numeric">
-                    </label>
-                    <label class="f">
-                        <span class="f-label">Alerte à</span>
-                        <input type="number" id="inventoryThreshold" class="field" value="1" min="0" inputmode="numeric">
-                    </label>
-                    <label class="f">
-                        <span class="f-label">Unité</span>
-                        <select id="inventoryUnit" class="field">
-                            <option value="pcs">pcs</option>
-                            <option value="L">Litre(s)</option>
-                            <option value="kg">kg</option>
-                            <option value="g">g</option>
-                            <option value="ml">ml</option>
-                            <option value="bouteille">bouteille(s)</option>
-                            <option value="boîte">boîte(s)</option>
-                            <option value="pot">pot(s)</option>
-                            <option value="sachet">sachet(s)</option>
-                            <option value="paquet">paquet(s)</option>
-                            <option value="rouleau">rouleau(x)</option>
-                            <option value="barquette">barquette(s)</option>
-                        </select>
-                    </label>
-                    <button class="btn-add" onclick="addInventoryItem()">Ajouter</button>
-                </div>
-            </div>
-        </section>
 
-        <main>
-            <!-- Liste -->
-            <div id="listeTab" class="aisles">
-                <section class="aisle" aria-labelledby="titleFrais">
-                    <header class="band band--frais">
-                        <h2 class="band-title" id="titleFrais">Frais</h2>
-                        <p class="band-count"><span id="freshCount">0</span><span class="band-unit">à prendre</span></p>
-                    </header>
-                    <div id="freshItems">
+                    <div id="stockSuggestions" class="promo hidden">
+                        <p class="promo-title">Stock bas à la maison</p>
+                        <p class="promo-text"><mark id="promoCount">0 article</mark> <span id="promoVerb">presque épuisé</span>. Touchez-en un pour l'ajouter à la liste.</p>
+                        <div id="suggestionsList" class="chips"></div>
+                    </div>
+
+                    <div class="add-row">
+                        <label for="newItem" class="visually-hidden">Article à ajouter</label>
+                        <input type="text" id="newItem" class="field" placeholder="Ajouter un article…" autocomplete="off" enterkeyhint="done">
+                        <button class="round-btn" aria-label="Ajouter l'article" onclick="addItem()"><svg class="ic"><use href="#i-plus"/></svg></button>
+                    </div>
+
+                    <p class="group-label" id="catLabel">Rayon</p>
+                    <div class="cats" id="categorySelector" role="group" aria-labelledby="catLabel">
+                        <button type="button" class="cat active" data-category="autre" aria-pressed="true" onclick="selectCategory('autre')"><i class="sw" style="--c: var(--cat-autre)"></i>Autre</button>
+                        <button type="button" class="cat" data-category="fruits-legumes" aria-pressed="false" onclick="selectCategory('fruits-legumes')"><i class="sw" style="--c: var(--cat-fruits-legumes)"></i>Fruits &amp; légumes</button>
+                        <button type="button" class="cat" data-category="viandes-poissons" aria-pressed="false" onclick="selectCategory('viandes-poissons')"><i class="sw" style="--c: var(--cat-viandes-poissons)"></i>Viande &amp; poisson</button>
+                        <button type="button" class="cat" data-category="produits-laitiers" aria-pressed="false" onclick="selectCategory('produits-laitiers')"><i class="sw" style="--c: var(--cat-produits-laitiers)"></i>Crèmerie</button>
+                        <button type="button" class="cat" data-category="boulangerie" aria-pressed="false" onclick="selectCategory('boulangerie')"><i class="sw" style="--c: var(--cat-boulangerie)"></i>Boulangerie</button>
+                        <button type="button" class="cat" data-category="boissons" aria-pressed="false" onclick="selectCategory('boissons')"><i class="sw" style="--c: var(--cat-boissons)"></i>Boissons</button>
+                        <button type="button" class="cat" data-category="epicerie" aria-pressed="false" onclick="selectCategory('epicerie')"><i class="sw" style="--c: var(--cat-epicerie)"></i>Épicerie</button>
+                        <button type="button" class="cat" data-category="surgeles" aria-pressed="false" onclick="selectCategory('surgeles')"><i class="sw" style="--c: var(--cat-surgeles)"></i>Surgelés</button>
+                        <button type="button" class="cat" data-category="hygiene-maison" aria-pressed="false" onclick="selectCategory('hygiene-maison')"><i class="sw" style="--c: var(--cat-hygiene-maison)"></i>Maison</button>
+                    </div>
+                </div>
+
+                <!-- Recettes -->
+                <div id="addRecipeForm" class="stack hidden">
+                    <div class="summary">
+                        <p class="summary-label">Recettes</p>
+                        <p class="summary-value"><span id="recipesCount">0</span><span class="summary-unit" id="recipesUnit">recette</span></p>
+                        <p class="summary-caption" id="recipesCaption">prévue cette semaine</p>
+                    </div>
+
+                    <div class="form-card">
+                        <p class="form-title">Nouvelle recette</p>
+                        <label class="lbl">Nom
+                            <input type="text" id="recipeName" class="input" placeholder="ex. Lasagnes" autocomplete="off">
+                        </label>
+                        <label class="lbl">Ingrédients, séparés par des virgules
+                            <input type="text" id="recipeIngredients" class="input" placeholder="ex. pâtes, tomates, mozzarella" autocomplete="off">
+                        </label>
+                        <button class="btn-primary" onclick="addRecipe()"><svg class="ic"><use href="#i-plus"/></svg>Ajouter la recette</button>
+                    </div>
+                </div>
+
+                <!-- Stock -->
+                <div id="addInventoryForm" class="stack hidden">
+                    <div class="summary">
+                        <p class="summary-label">Stock maison</p>
+                        <p class="summary-value"><span id="inventoryCount">0</span><span class="summary-unit" id="inventoryUnit2">article</span></p>
+                        <p class="summary-caption" id="stockCaption">&nbsp;</p>
+                        <div class="seg" style="--n: 3" role="group" aria-label="Filtrer par zone">
+                            <button class="filter active" id="filterAll" aria-pressed="true" onclick="filterInventory('all')">Tout</button>
+                            <button class="filter" id="filterFrais" aria-pressed="false" onclick="filterInventory('frais')">Frais</button>
+                            <button class="filter" id="filterSec" aria-pressed="false" onclick="filterInventory('sec')">Sec</button>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <p class="form-title">Ajouter au stock</p>
+                        <div class="stock-grid">
+                            <div class="seg span-all" role="group" aria-label="Zone">
+                                <button type="button" class="zone-btn active-fresh" id="zoneFraisBtn" aria-pressed="true" onclick="selectInventoryZone('frais')">Frais</button>
+                                <button type="button" class="zone-btn" id="zoneSecBtn" aria-pressed="false" onclick="selectInventoryZone('sec')">Sec</button>
+                            </div>
+                            <label class="lbl span-all">Article
+                                <input type="text" id="newInventoryItem" class="input" placeholder="ex. Farine" autocomplete="off">
+                            </label>
+                            <label class="lbl">Quantité
+                                <input type="number" id="inventoryQuantity" class="input" value="1" min="0" inputmode="numeric">
+                            </label>
+                            <label class="lbl">Alerte à
+                                <input type="number" id="inventoryThreshold" class="input" value="1" min="0" inputmode="numeric">
+                            </label>
+                            <label class="lbl">Unité
+                                <select id="inventoryUnit" class="input">
+                                    <option value="pcs">pcs</option>
+                                    <option value="L">Litre(s)</option>
+                                    <option value="kg">kg</option>
+                                    <option value="g">g</option>
+                                    <option value="ml">ml</option>
+                                    <option value="bouteille">bouteille(s)</option>
+                                    <option value="boîte">boîte(s)</option>
+                                    <option value="pot">pot(s)</option>
+                                    <option value="sachet">sachet(s)</option>
+                                    <option value="paquet">paquet(s)</option>
+                                    <option value="rouleau">rouleau(x)</option>
+                                    <option value="barquette">barquette(s)</option>
+                                </select>
+                            </label>
+                            <button class="btn-primary span-all" onclick="addInventoryItem()"><svg class="ic"><use href="#i-plus"/></svg>Ajouter au stock</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main>
+                <!-- Liste -->
+                <div id="listeTab" class="stack">
+                    <div class="section-head">
+                        <h2 class="section-title">À prendre</h2>
+                        <button id="clearPurchasedBtn" class="pill-btn pill-btn--light" onclick="clearPurchased()" style="display:none;">Retirer les achetés</button>
+                    </div>
+                    <div class="panels panels--two">
+                        <section class="panel" aria-labelledby="titleFrais">
+                            <header class="panel-head">
+                                <span class="panel-ic" aria-hidden="true"><svg class="ic"><use href="#i-snow"/></svg></span>
+                                <h3 class="panel-title" id="titleFrais">Frais</h3>
+                                <span class="pill"><span id="freshCount">0</span> à prendre</span>
+                            </header>
+                            <div id="freshItems"><p class="loading">Chargement…</p></div>
+                        </section>
+                        <section class="panel" aria-labelledby="titleSec">
+                            <header class="panel-head">
+                                <span class="panel-ic panel-ic--sec" aria-hidden="true"><svg class="ic"><use href="#i-box"/></svg></span>
+                                <h3 class="panel-title" id="titleSec">Sec</h3>
+                                <span class="pill"><span id="secCount">0</span> à prendre</span>
+                            </header>
+                            <div id="secItems"><p class="loading">Chargement…</p></div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Recettes -->
+                <section id="recettesTab" class="stack hidden" aria-labelledby="titleRecettes">
+                    <div class="section-head">
+                        <h2 class="section-title" id="titleRecettes">Cette semaine</h2>
+                    </div>
+                    <div id="recipesList" class="panels">
                         <p class="loading">Chargement…</p>
                     </div>
                 </section>
 
-                <section class="aisle" aria-labelledby="titleSec">
-                    <header class="band band--sec">
-                        <h2 class="band-title" id="titleSec">Sec</h2>
-                        <p class="band-count"><span id="secCount">0</span><span class="band-unit">à prendre</span></p>
-                    </header>
-                    <div id="secItems">
+                <!-- Stock -->
+                <section id="inventaireTab" class="stack hidden" aria-labelledby="titleStock">
+                    <div class="section-head">
+                        <h2 class="section-title" id="titleStock">À la maison</h2>
+                        <button id="importBtn" class="pill-btn pill-btn--light hidden" onclick="importInitialInventory()">Importer la liste initiale</button>
+                    </div>
+                    <div id="inventoryList" class="panels">
                         <p class="loading">Chargement…</p>
                     </div>
                 </section>
-            </div>
+            </main>
+        </div>
 
-            <!-- Recettes -->
-            <section id="recettesTab" class="hidden" aria-labelledby="titleRecettes">
-                <header class="band band--plain">
-                    <h2 class="band-title" id="titleRecettes">Recettes de la semaine</h2>
-                    <p class="band-count"><span id="recipesCount">0</span></p>
-                </header>
-                <div id="recipesList">
-                    <p class="loading">Chargement…</p>
-                </div>
-            </section>
-
-            <!-- Stock -->
-            <section id="inventaireTab" class="hidden" aria-labelledby="titleStock">
-                <header class="band band--plain">
-                    <h2 class="band-title" id="titleStock">Stock maison</h2>
-                    <p class="band-count"><span id="inventoryCount">0</span><span class="band-unit">articles</span></p>
-                </header>
-                <div class="filters" role="group" aria-label="Filtrer par zone">
-                    <button class="filter active" id="filterAll" aria-pressed="true" onclick="filterInventory('all')">Tout</button>
-                    <button class="filter" id="filterFrais" aria-pressed="false" onclick="filterInventory('frais')">Frais</button>
-                    <button class="filter" id="filterSec" aria-pressed="false" onclick="filterInventory('sec')">Sec</button>
-                </div>
-                <button id="importBtn" class="btn-line hidden" onclick="importInitialInventory()">Importer la liste initiale</button>
-                <div id="inventoryList">
-                    <p class="loading">Chargement…</p>
-                </div>
-            </section>
-        </main>
+        <nav class="tabbar" aria-label="Sections">
+            <button class="tab active" id="tabListe" aria-current="page" onclick="switchTab('liste')">
+                <span class="tab-ic"><svg class="ic"><use href="#i-cart"/></svg></span>Liste
+            </button>
+            <button class="tab" id="tabRecettes" onclick="switchTab('recettes')">
+                <span class="tab-ic"><svg class="ic"><use href="#i-book"/></svg></span>Recettes
+            </button>
+            <button class="tab" id="tabInventaire" onclick="switchTab('inventaire')">
+                <span class="tab-ic"><svg class="ic"><use href="#i-home"/></svg></span>Stock
+            </button>
+        </nav>
     </div>
 
     <!-- Firebase FIRESTORE (pas Realtime Database) -->
@@ -1009,6 +1122,8 @@
             return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' '
                 + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
         }
+
+        const plural = (n, one, many) => (n > 1 ? many : one);
 
         function setSync(state, label) {
             const el = document.getElementById('syncStatus');
@@ -1441,6 +1556,14 @@
         function renderInventory() {
             const container = document.getElementById('inventoryList');
             document.getElementById('inventoryCount').textContent = inventory.length;
+            document.getElementById('inventoryUnit2').textContent = plural(inventory.length, 'article', 'articles');
+
+            const vital = inventory.filter(i => !isNonVital(i.name));
+            const nEmpty = vital.filter(i => i.quantity === 0).length;
+            const nLow = vital.filter(i => i.quantity > 0 && i.quantity <= i.threshold).length;
+            document.getElementById('stockCaption').textContent = (nEmpty || nLow)
+                ? `${nEmpty} en rupture · ${nLow} ${plural(nLow, 'bientôt épuisé', 'bientôt épuisés')}`
+                : 'Tout est en stock';
 
             // Apply filter
             let filteredInventory = inventory.filter(item => {
@@ -1465,10 +1588,15 @@
             const goodStock = filteredInventory.filter(item => item.quantity > item.threshold || isNonVital(item.name));
             const emptyStock = filteredInventory.filter(item => item.quantity === 0 && !isNonVital(item.name));
 
+            const icons = { alerte: 'alert', warn: 'low', ok: 'check' };
             const section = (mod, title, list) => list.length === 0 ? '' : `
-                <section>
-                    <h3 class="subhead subhead--${mod}"><span class="sq" aria-hidden="true"></span>${title}<span class="subhead-count">${list.length}</span></h3>
-                    <div class="stock-rows">${list.map(createInventoryItemHTML).join('')}</div>
+                <section class="panel">
+                    <header class="panel-head">
+                        <span class="panel-ic panel-ic--${mod}" aria-hidden="true"><svg class="ic"><use href="#i-${icons[mod]}"/></svg></span>
+                        <h3 class="panel-title">${title}</h3>
+                        <span class="pill">${list.length}</span>
+                    </header>
+                    ${list.map(createInventoryItemHTML).join('')}
                 </section>`;
 
             container.innerHTML =
@@ -1489,11 +1617,11 @@
                         <p class="row-meta">Alerte à ${esc(item.threshold)} ${unit} · ${item.zone === 'froid' ? 'Frais' : 'Sec'}</p>
                     </div>
                     <div class="qty" role="group" aria-label="Quantité : ${name}">
-                        <button class="qty-btn" aria-label="Retirer 1" onclick="updateInventoryQuantity('${item.id}', -1)">−</button>
+                        <button class="qty-btn" aria-label="Retirer 1" onclick="updateInventoryQuantity('${item.id}', -1)"><svg class="ic"><use href="#i-minus"/></svg></button>
                         <span class="qty-val">${qty}<small> ${unit}</small></span>
-                        <button class="qty-btn" aria-label="Ajouter 1" onclick="updateInventoryQuantity('${item.id}', 1)">+</button>
+                        <button class="qty-btn" aria-label="Ajouter 1" onclick="updateInventoryQuantity('${item.id}', 1)"><svg class="ic"><use href="#i-plus"/></svg></button>
                     </div>
-                    <button class="del" aria-label="Supprimer ${name} du stock" onclick="deleteInventoryItem('${item.id}')">×</button>
+                    <button class="icon-btn" aria-label="Supprimer ${name} du stock" onclick="deleteInventoryItem('${item.id}')"><svg class="ic"><use href="#i-x"/></svg></button>
                 </div>
             `;
         }
@@ -1512,6 +1640,9 @@
 
             if (lowStockItems.length > 0 && activeTab === 'liste') {
                 countBadge.textContent = lowStockItems.length;
+                document.getElementById('promoCount').textContent =
+                    lowStockItems.length + ' ' + plural(lowStockItems.length, 'article', 'articles');
+                document.getElementById('promoVerb').textContent = plural(lowStockItems.length, 'presque épuisé', 'presque épuisés');
                 toggleBtn.classList.add('has-suggestions');
                 // Le nom passe par data-name : une apostrophe (« Huile d'olive ») ne casse plus le bouton
                 suggestionsList.innerHTML = lowStockItems.map(item => `
@@ -1591,6 +1722,9 @@
             const remaining = arr => arr.filter(i => !i.purchased).length;
             document.getElementById('freshCount').textContent = remaining(coldZone);
             document.getElementById('secCount').textContent = remaining(dryZone);
+            const total = remaining(coldZone) + remaining(dryZone);
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('totalUnit').textContent = plural(total, 'article', 'articles');
 
             const coldContainer = document.getElementById('freshItems');
             const dryContainer = document.getElementById('secItems');
@@ -1611,7 +1745,7 @@
             }
         }
 
-        const who = (n) => n && n.startsWith('Système') ? 'Depuis le stock' : (n || '');
+        const who = (n) => n && n.startsWith('Système') ? 'Depuis le stock' : (n && n !== 'Moi' ? n : '');
         const dot = '<span aria-hidden="true">·</span>';
 
         function createItemHTML(item) {
@@ -1621,9 +1755,12 @@
                 parts.push(`<span class="tag"><i class="sw" style="--c: var(--cat-${item.category})"></i>${categoryLabels[item.category]}</span>`);
             }
             if (item.purchased) {
-                parts.push(`Pris par ${esc(item.purchasedBy)}${item.purchasedAt ? ', ' + esc(fmtDate(null, item.purchasedAt)) : ''}`);
+                const by = who(item.purchasedBy);
+                parts.push(`Pris${by ? ' par ' + esc(by) : ''}${item.purchasedAt ? ' le ' + esc(fmtDate(null, item.purchasedAt)) : ''}`);
             } else {
-                parts.push(`${esc(who(item.addedBy))} ${dot} ${esc(fmtDate(item.timestamp, item.timestampDisplay))}`);
+                const by = who(item.addedBy);
+                if (by) parts.push(esc(by));
+                parts.push(esc(fmtDate(item.timestamp, item.timestampDisplay)));
             }
             if (item.fromRecipe) parts.push(`pour ${esc(item.fromRecipe)}`);
 
@@ -1634,7 +1771,8 @@
                         <p class="row-name">${name}</p>
                         <p class="row-meta">${parts.join(` ${dot} `)}</p>
                     </div>
-                    <button class="del" aria-label="Supprimer ${name} de la liste" onclick="deleteItem('${item.id}')">×</button>
+                    ${item.purchased ? '<span class="badge-done">Pris</span>' : ''}
+                    <button class="icon-btn" aria-label="Supprimer ${name} de la liste" onclick="deleteItem('${item.id}')"><svg class="ic"><use href="#i-x"/></svg></button>
                 </div>
             `;
         }
@@ -1642,6 +1780,8 @@
         function renderRecipes() {
             const container = document.getElementById('recipesList');
             document.getElementById('recipesCount').textContent = recipes.length;
+            document.getElementById('recipesUnit').textContent = plural(recipes.length, 'recette', 'recettes');
+            document.getElementById('recipesCaption').textContent = plural(recipes.length, 'prévue cette semaine', 'prévues cette semaine');
 
             if (recipes.length === 0) {
                 container.innerHTML = '<p class="empty-state">Aucune recette prévue cette semaine.</p>';
@@ -1649,18 +1789,18 @@
             }
 
             container.innerHTML = recipes.map(recipe => `
-                <article class="recipe">
-                    <div>
-                        <h3 class="recipe-name">${esc(recipe.name)}</h3>
-                        <p class="recipe-meta">${esc(recipe.addedBy)} ${dot} ${esc(fmtDate(recipe.timestamp, recipe.timestampDisplay))}</p>
+                <article class="panel recipe">
+                    <div class="recipe-head">
+                        <div style="flex:1; min-width:0">
+                            <h3 class="recipe-name">${esc(recipe.name)}</h3>
+                            <p class="recipe-meta">Ajoutée le ${esc(fmtDate(recipe.timestamp, recipe.timestampDisplay))}</p>
+                        </div>
+                        <button class="icon-btn" aria-label="Supprimer la recette ${esc(recipe.name)}" onclick="deleteRecipe('${recipe.id}')"><svg class="ic"><use href="#i-x"/></svg></button>
                     </div>
                     <ul class="ingredients" aria-label="Ingrédients">
-                        ${(recipe.ingredients || []).map(ing => `<li>${esc(ing)}</li>`).join('')}
+                        ${(recipe.ingredients || []).map(ing => `<li class="pill">${esc(ing)}</li>`).join('')}
                     </ul>
-                    <div class="recipe-actions">
-                        <button class="btn-line" onclick="addIngredientsToList('${recipe.id}')">Ajouter à la liste</button>
-                        <button class="del" aria-label="Supprimer la recette ${esc(recipe.name)}" onclick="deleteRecipe('${recipe.id}')">×</button>
-                    </div>
+                    <button class="btn-primary" onclick="addIngredientsToList('${recipe.id}')"><svg class="ic"><use href="#i-cart"/></svg>Ajouter à la liste</button>
                 </article>
             `).join('');
         }

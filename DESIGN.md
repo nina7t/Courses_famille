@@ -1,45 +1,47 @@
 # DESIGN — Courses (Bourogne)
 
-Direction validée le 19/12/2026 : **signalétique de rayon**.
+Direction choisie le 22/12/2026 d'après l'inspiration envoyée par Nina (capture d'une app bancaire mobile) : **vert pétrole et menthe, formes douces**.
 
-L'app sert surtout en magasin, téléphone en main. Elle emprunte donc ses codes aux panneaux de rayons et à la signalétique suisse (Otl Aicher) : on doit trouver « Frais » ou « Sec » d'un coup d'œil, comme on repère un rayon.
+Elle remplace la direction « signalétique de rayon » (angles droits, filets noirs), jugée pas belle. Les arrondis et la barre flottante viennent d'une demande explicite. Ils l'emportent sur les règles anti-slop par défaut pour ce projet.
 
 ## Principe de composition
 
-- Chaque zone s'ouvre sur un **bandeau plein**, comme un panneau de rayon : le nom de la zone à gauche, en très gros, et le nombre d'articles restants à droite.
-- Les articles sont des **lignes entre deux filets**. Pas de cartes ni de conteneurs bordés pour chaque information.
-- La grille est visible : des filets d'encre de 1 px structurent l'en-tête, les onglets, les formulaires et la séparation des colonnes.
-- Asymétrie : le texte des onglets et des bandeaux est aligné à gauche, le nombre est poussé à droite.
+- C'est une app de téléphone : une colonne, et une **barre d'onglets flottante en bas** (Liste, Recettes, Stock). L'onglet actif est posé sur un rond menthe.
+- Chaque onglet s'ouvre sur une **carte résumé crème** : un libellé, un grand chiffre (articles à prendre, recettes, articles en stock), une légende grise et un bouton gélule.
+- Le stock bas s'affiche dans une **carte presque noire**, avec le nombre surligné en menthe et des gélules menthe pour ajouter un article en un geste.
+- Les listes vivent dans des **panneaux clairs très arrondis** : une pastille ronde pour l'icône de la zone, le titre, puis un compteur en gélule. Les lignes sont séparées par un filet en retrait, aligné sur le texte.
+- Sur ordinateur (960 px et plus), deux colonnes : la carte résumé et les formulaires à gauche (collés en haut au défilement), les listes à droite.
 
 ## Typographie
 
-| Rôle | Police | Pourquoi |
-|---|---|---|
-| Titrage (titre, onglets, bandeaux, chiffres, boutons principaux) | **Benz Grotesk** Heavy (`Benz Grotesk.ttf`, graisse unique 800) | Police déjà choisie pour le projet, assez lourde pour un panneau |
-| Texte (articles, méta, champs) | **Helvetica Neue** → Helvetica → Arial | Référence directe au graphisme suisse ; présente sur iPhone et Mac, rien à charger |
+Police système : SF Pro sur iPhone et Mac, Roboto sur Android. C'est la police native des téléphones de la famille, celle de l'app d'inspiration, et il n'y a rien à charger. Graisses : 700 pour les titres, 600 pour le grand chiffre et les boutons, 500 pour les noms d'articles. Chiffres tabulaires pour les quantités.
 
-Jamais de Benz Grotesk en texte courant : elle n'existe qu'en Heavy.
+Benz Grotesk n'est plus utilisée : elle était trop lourde pour ce style.
 
-## Couleurs (aplats, jamais de dégradé)
+## Couleurs
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--bg` | `#ECECE8` | Fond (gris neutre, jamais de `#fff`) |
-| `--paper` | `#F6F6F3` | Champs de saisie, cases |
-| `--ink` | `#161616` | Texte, filets de structure, onglet actif |
-| `--ink-2` | `#55554F` | Texte secondaire (6,3:1 sur le fond) |
-| `--line-soft` | `#C4C4BD` | Filets entre les articles |
-| `--frais` | `#1F4FA8` | Bandeau Frais, focus clavier |
-| `--sec` | `#E3AE1E` | Bandeau Sec (texte encre) |
-| `--alerte` | `#C8321E` | Ruptures et stock bas, **uniquement** |
+| `--bg` | `#F2F3EE` | Fond (jamais de `#fff`) |
+| `--panel` | `#FAFAF7` | Panneaux, champs, gélules de rayon |
+| `--cream` / `--cream-2` | `#EEE9E0` / `#E3DDD2` | Carte résumé et son bouton |
+| `--green` | `#17463F` | Boutons ronds, bouton principal, article coché, pastille « Pris » |
+| `--mint` / `--mint-strong` | `#C8EEE2` / `#A3E4D1` | Sélection (onglet, rayon), surlignage, gélules de la carte sombre |
+| `--dark` | `#151917` | Carte stock bas |
+| `--ink` / `--ink-2` | `#13201D` / `#5A6561` | Texte / texte secondaire (au moins 5:1) |
+| `--alerte` sur `--alerte-bg` | `#B93A26` sur `#F7E0DA` | Rupture |
+| `--warn` sur `--warn-bg` | `#855708` sur `#F4E8CF` | Stock bas |
 
-Rayons (petits carrés de couleur, toujours accompagnés du libellé) : fruits et légumes `#2F7D3A`, viande et poisson `#8E2C3A`, crèmerie `#9CB9DA`, boulangerie `#A8692F`, boissons `#2A8C9E`, épicerie `#D9822B`, surgelés `#86CFE0`, maison `#6A4F9C`, autre `#8A8A84`.
+Rayons : une petite pastille ronde de couleur, toujours accompagnée de son nom.
 
-## Règles
+## Formes
 
-- Angles droits partout. Aucun `border-radius`.
-- Pas d'ombre, de flou, de glassmorphism ni d'animation en boucle.
-- Pas d'emojis dans l'interface. Les rayons s'identifient par un carré de couleur et un mot.
-- Zones tactiles de 44 px minimum (cases, −/+, supprimer).
-- Focus visible : contour de 3 px `--frais`.
+- Cartes : rayon de 28 px. Panneaux : 24 px. Champs : 16 px. Boutons et étiquettes : gélules (`999px`). Boutons d'action et cases à cocher : cercles.
+- Pas d'ombre, sauf une ombre légère sous la barre d'onglets, parce qu'elle flotte au-dessus du contenu.
+- Icônes : trait fin (1,8), dessinées dans la page, réservées à la navigation et aux actions. Jamais en illustration, jamais d'emojis.
+
+## Qualité
+
+- Zones tactiles de 40 à 48 px. Les cases à cocher sont de vrais boutons (`role="checkbox"`).
+- Focus visible : contour de 3 px `--teal` (`#2C7A6B`).
 - `prefers-reduced-motion` : aucune transition.
